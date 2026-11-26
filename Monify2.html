@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monify</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPiA8ZGVmcz4gPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzMzNkE0MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE0MkUxRiIvPjwvbGluZWFyR3JhZGllbnQ+IDxsaW5lYXJHcmFkaWVudCBpZD0iY29pbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRTI5QSIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiNGMkI1NDQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDOTg1MTYiLz48L2xpbmVhckdyYWRpZW50PiA8L2RlZnM+IDxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHJ4PSIyMzAiIGZpbGw9InVybCgjYmcpIi8+IDxnIGZpbGw9IiMwMDAiIGZpbGwtb3BhY2l0eT0iLjE4Ij4gPHJlY3QgeD0iMTYwIiB5PSIxNjAiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTEyIiByeD0iMjAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDggMTApIi8+PHJlY3QgeD0iNzUyIiB5PSIxNjAiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTEyIiByeD0iMjAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDggMTApIi8+IDxyZWN0IHg9IjQyMCIgeT0iMTUwIiB3aWR0aD0iMTg0IiBoZWlnaHQ9IjE1MCIgcng9IjIwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPiA8cmVjdCB4PSIzMzQiIHk9IjU3MCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIyMzYiIHJ4PSIyMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCAxMCkiLz48cmVjdCB4PSI1ODYiIHk9IjU3MCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIyMzYiIHJ4PSIyMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCAxMCkiLz4gPC9nPiA8ZyBmaWxsPSIjNDY4QTU2Ij4gPHJlY3QgeD0iMTYwIiB5PSIxNjAiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTEyIiByeD0iMjAiLz48cmVjdCB4PSI3NTIiIHk9IjE2MCIgd2lkdGg9IjExMiIgaGVpZ2h0PSIxMTIiIHJ4PSIyMCIvPiA8cmVjdCB4PSI0MjAiIHk9IjE1MCIgd2lkdGg9IjE4NCIgaGVpZ2h0PSIxNTAiIHJ4PSIyMCIvPiA8cmVjdCB4PSIzMzQiIHk9IjU3MCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIyMzYiIHJ4PSIyMCIvPjxyZWN0IHg9IjU4NiIgeT0iNTcwIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjIzNiIgcng9IjIwIi8+IDwvZz4gPGcgZmlsbD0iIzVCQTM2QiI+IDxyZWN0IHg9IjE3NiIgeT0iMTc2IiB3aWR0aD0iODAiIGhlaWdodD0iODAiIHJ4PSIxMiIvPjxyZWN0IHg9Ijc2OCIgeT0iMTc2IiB3aWR0aD0iODAiIGhlaWdodD0iODAiIHJ4PSIxMiIvPiA8cmVjdCB4PSI0NDAiIHk9IjE2OCIgd2lkdGg9IjE0NCIgaGVpZ2h0PSIxMTQiIHJ4PSIxMiIvPiA8cmVjdCB4PSIzNTAiIHk9IjU4NiIgd2lkdGg9IjcyIiBoZWlnaHQ9IjIwNCIgcng9IjEyIi8+PHJlY3QgeD0iNjAyIiB5PSI1ODYiIHdpZHRoPSI3MiIgaGVpZ2h0PSIyMDQiIHJ4PSIxMiIvPiA8L2c+IDxwYXRoIGQ9Ik0yNjIgODUyIFYzMDIgTDUxMiA1NjIgTDc2MiAzMDIgVjg1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEUxRjE1IiBzdHJva2Utb3BhY2l0eT0iLjM1IiBzdHJva2Utd2lkdGg9IjEzNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2IDEwKSIvPiA8cGF0aCBkPSJNMjYyIDg1MiBWMzAyIEw1MTIgNTYyIEw3NjIgMzAyIFY4NTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJBMkUzNSIgc3Ryb2tlLXdpZHRoPSIxMjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPiA8cGF0aCBkPSJNMjYyIDg1MiBWMzAyIEw1MTIgNTYyIEw3NjIgMzAyIFY4NTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y0RUVEQyIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWRhc2hhcnJheT0iMzYgMzQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPiA8Y2lyY2xlIGN4PSI3NjgiIGN5PSI0MzIiIHI9IjYyIiBmaWxsPSIjMEUxRjE1IiBmaWxsLW9wYWNpdHk9Ii4zNSIvPiA8Y2lyY2xlIGN4PSI3NjIiIGN5PSI0MjIiIHI9IjYyIiBmaWxsPSJ1cmwoI2NvaW4pIiBzdHJva2U9IiMxNDJFMUYiIHN0cm9rZS13aWR0aD0iMTIiLz4gPGNpcmNsZSBjeD0iNzYyIiBjeT0iNDIyIiByPSIzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQTg2QTBFIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iOCIvPiA8Y2lyY2xlIGN4PSI3NjIiIGN5PSI0MjIiIHI9IjE2IiBmaWxsPSIjMTQyRTFGIi8+IDwvc3ZnPg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2a37;--mut:#6b7686;--line:#e3e8ef;--green:#16a34a;--red:#dc2626;--amber:#d97706;--blue:#2563eb;--violet:#7c3aed;--soft:#f6f8fb}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#dfe8d8;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%}
+#hud{display:flex;gap:8px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);align-items:stretch;flex-wrap:wrap;z-index:5}
+.hi{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:5px 10px;min-width:96px;display:flex;flex-direction:column;justify-content:center}
+.hi .l{font-size:10.5px;color:var(--mut);font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.hi b{font-size:15px;font-weight:800;white-space:nowrap}
+.hi.bad{background:#fef2f2;border-color:#fecaca}.hi.bad b{color:var(--red)}
+.hi.fi{flex:1;min-width:200px}
+.bar{height:8px;background:#e5e9f0;border-radius:6px;overflow:hidden;margin-top:4px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4ade80,#16a34a);border-radius:6px;transition:width .5s}
+.bar.xp>i{background:linear-gradient(90deg,#a78bfa,#7c3aed)}
+.hbtns{display:flex;gap:6px;align-items:center}
+.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:10px 14px;cursor:pointer;background:var(--blue);color:#fff;font-size:14px;transition:transform .08s,filter .15s;line-height:1.2}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn.sec{background:#eef2f7;color:var(--ink)}.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.amber{background:var(--amber)}.btn.violet{background:var(--violet)}
+.btn:disabled{opacity:.42;cursor:not-allowed;filter:none;transform:none}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:9px}
+.btn.big{padding:14px 18px;font-size:16px;width:100%}
+#main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;min-width:0;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
+#side{width:300px;background:#fff;border-left:1px solid var(--line);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:14px}
+#side h3{margin:0 0 6px;font-size:14px;font-weight:900}
+.q{display:flex;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.q.done{color:var(--mut);text-decoration:line-through}.q.cur{font-weight:800}
+.sbill{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}.sbill.paid{color:var(--mut)}
+.feed div{font-size:12.5px;padding:6px 8px;border-radius:8px;background:var(--soft);margin-bottom:5px;border-left:3px solid #94a3b8}
+.feed .ok{border-color:var(--green)}.feed .bad{border-color:var(--red)}.feed .warn{border-color:var(--amber)}
+.feed small{display:block;color:var(--mut);font-size:10.5px}
+.legend{font-size:12.5px;color:var(--mut)}
+#sideBtn{display:none}
+.brand{display:flex;align-items:center;gap:8px;padding-right:6px}.brand img{width:40px;height:40px;border-radius:10px}.brand span{font-weight:900;font-size:20px;letter-spacing:-.02em;color:#1F4A2B}
+#modalBack{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:30;padding:12px}
+#modalBack.show{display:flex}
+#modal{background:#fff;border-radius:20px;max-width:660px;width:100%;max-height:92vh;overflow:auto;padding:18px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.25);animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.mh{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.mh .mi{font-size:34px;width:54px;height:54px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}
+.mh h2{margin:0;font-size:20px;font-weight:900}.mh .sub{color:var(--mut);font-size:13px}
+.mh .x{margin-left:auto;border:0;background:var(--soft);width:36px;height:36px;border-radius:10px;font-size:16px;cursor:pointer;flex:none}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:800;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px}
+.kpi{background:var(--soft);border-radius:12px;padding:9px 11px}.kpi span{display:block;font-size:11px;color:var(--mut);font-weight:800;text-transform:uppercase}.kpi b{font-size:16px}
+.box{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;background:#eff6ff;border:1px solid #bfdbfe}
+.box.ok{background:#f0fdf4;border-color:#bbf7d0}.box.warn{background:#fffbeb;border-color:#fde68a}.box.bad{background:#fef2f2;border-color:#fecaca}
+.hint{color:var(--mut);font-size:13.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row.end{justify-content:flex-end;margin-top:12px}
+.bill{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.bill>div:first-child{flex:1}.bill small{display:block;color:var(--mut);font-size:12px}.bill .ba{font-weight:800}
+.bill.paid{opacity:.55}
+.asset{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.asset.locked{background:var(--soft);opacity:.75}
+.ah{display:flex;gap:10px;align-items:flex-start}.ah .ai{font-size:24px}.ah>div:nth-child(2){flex:1}.ah small{display:block;color:var(--mut);font-size:12px}
+.av{text-align:right;font-weight:800;white-space:nowrap}.av small{display:block;font-size:12px}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.arow{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+input[type=number],select{font:inherit;font-weight:700;border:1px solid #cbd5e1;border-radius:9px;padding:7px 10px;min-width:0;width:130px}
+select{width:auto}
+.lrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lrow>div{flex:1}.lrow small{display:block;color:var(--mut);font-size:12px}.lrow .li{font-size:22px;width:30px;text-align:center}
+.lrow.locked{opacity:.5}
+.lesson{font-size:15px;line-height:1.55}.lesson p{margin:0 0 10px}
+.levelup{background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;font-weight:900;border-radius:12px;padding:10px 14px;margin-bottom:12px;text-align:center}
+.quiz{background:var(--soft);border-radius:14px;padding:10px 12px;margin-top:10px}.quiz h4{margin:0 0 4px}
+.qopt{display:block;width:100%;text-align:left;font:inherit;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.qopt:hover:not(:disabled){border-color:var(--blue)}.qopt.right{background:#dcfce7;border-color:#22c55e}.qopt.wrong{background:#fee2e2;border-color:#ef4444}.qopt:disabled{cursor:default;color:inherit}
+.reels{font-size:46px;text-align:center;background:#1c1917;border-radius:16px;padding:14px;margin:10px 0;letter-spacing:8px;box-shadow:inset 0 0 0 4px #fbbf24}
+.res{text-align:center;font-weight:900;font-size:18px;margin:6px 0}
+.tl{margin:6px 0;padding-left:18px}.tl li{margin:4px 0}
+table.bt{width:100%;border-collapse:collapse;font-size:14px}table.bt td{padding:6px 4px;border-bottom:1px solid var(--line)}table.bt td:last-child{text-align:right;font-weight:800}
+table.bt tr.tot td{font-weight:900;border-top:2px solid var(--ink)}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:6px}.opt>div{flex:1}.opt.cur{border-color:var(--green);background:#f0fdf4}.opt small{display:block;color:var(--mut)}
+#toasts{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(560px,94vw)}
+.toast{background:#1f2937;color:#fff;font-weight:700;font-size:14px;padding:9px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:tin .25s ease-out;text-align:center}
+.toast.ok{background:#15803d}.toast.bad{background:#b91c1c}.toast.warn{background:#b45309}
+@keyframes tin{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+#flash{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#flash.on{opacity:1}#flash b{font-size:28px;font-weight:900}#flash span{font-size:16px;margin-top:6px;opacity:.9}
+.tutdots{display:flex;gap:5px;justify-content:center;margin-top:12px}.tutdots i{width:8px;height:8px;border-radius:50%;background:#cbd5e1}.tutdots i.on{background:var(--blue)}
+.tutbig{font-size:54px;text-align:center}
+@media (max-width:820px){
+ .brand span{display:none}.brand img{width:34px;height:34px}
+ #side{position:fixed;right:0;top:0;bottom:0;transform:translateX(105%);transition:transform .25s;z-index:20;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
+ #side.open{transform:none}
+ #sideBtn{display:inline-block}
+ .hi{min-width:auto;padding:4px 8px}.hi b{font-size:13px}.hi .l{font-size:9.5px}
+ .hi.fi{min-width:100%;order:9}
+ #toasts{top:130px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+ <header id="hud">
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPiA8ZGVmcz4gPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzMzNkE0MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE0MkUxRiIvPjwvbGluZWFyR3JhZGllbnQ+IDxsaW5lYXJHcmFkaWVudCBpZD0iY29pbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRTI5QSIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiNGMkI1NDQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDOTg1MTYiLz48L2xpbmVhckdyYWRpZW50PiA8L2RlZnM+IDxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHJ4PSIyMzAiIGZpbGw9InVybCgjYmcpIi8+IDxnIGZpbGw9IiMwMDAiIGZpbGwtb3BhY2l0eT0iLjE4Ij4gPHJlY3QgeD0iMTYwIiB5PSIxNjAiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTEyIiByeD0iMjAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDggMTApIi8+PHJlY3QgeD0iNzUyIiB5PSIxNjAiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTEyIiByeD0iMjAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDggMTApIi8+IDxyZWN0IHg9IjQyMCIgeT0iMTUwIiB3aWR0aD0iMTg0IiBoZWlnaHQ9IjE1MCIgcng9IjIwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPiA8cmVjdCB4PSIzMzQiIHk9IjU3MCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIyMzYiIHJ4PSIyMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCAxMCkiLz48cmVjdCB4PSI1ODYiIHk9IjU3MCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIyMzYiIHJ4PSIyMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCAxMCkiLz4gPC9nPiA8ZyBmaWxsPSIjNDY4QTU2Ij4gPHJlY3QgeD0iMTYwIiB5PSIxNjAiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTEyIiByeD0iMjAiLz48cmVjdCB4PSI3NTIiIHk9IjE2MCIgd2lkdGg9IjExMiIgaGVpZ2h0PSIxMTIiIHJ4PSIyMCIvPiA8cmVjdCB4PSI0MjAiIHk9IjE1MCIgd2lkdGg9IjE4NCIgaGVpZ2h0PSIxNTAiIHJ4PSIyMCIvPiA8cmVjdCB4PSIzMzQiIHk9IjU3MCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIyMzYiIHJ4PSIyMCIvPjxyZWN0IHg9IjU4NiIgeT0iNTcwIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjIzNiIgcng9IjIwIi8+IDwvZz4gPGcgZmlsbD0iIzVCQTM2QiI+IDxyZWN0IHg9IjE3NiIgeT0iMTc2IiB3aWR0aD0iODAiIGhlaWdodD0iODAiIHJ4PSIxMiIvPjxyZWN0IHg9Ijc2OCIgeT0iMTc2IiB3aWR0aD0iODAiIGhlaWdodD0iODAiIHJ4PSIxMiIvPiA8cmVjdCB4PSI0NDAiIHk9IjE2OCIgd2lkdGg9IjE0NCIgaGVpZ2h0PSIxMTQiIHJ4PSIxMiIvPiA8cmVjdCB4PSIzNTAiIHk9IjU4NiIgd2lkdGg9IjcyIiBoZWlnaHQ9IjIwNCIgcng9IjEyIi8+PHJlY3QgeD0iNjAyIiB5PSI1ODYiIHdpZHRoPSI3MiIgaGVpZ2h0PSIyMDQiIHJ4PSIxMiIvPiA8L2c+IDxwYXRoIGQ9Ik0yNjIgODUyIFYzMDIgTDUxMiA1NjIgTDc2MiAzMDIgVjg1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEUxRjE1IiBzdHJva2Utb3BhY2l0eT0iLjM1IiBzdHJva2Utd2lkdGg9IjEzNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2IDEwKSIvPiA8cGF0aCBkPSJNMjYyIDg1MiBWMzAyIEw1MTIgNTYyIEw3NjIgMzAyIFY4NTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJBMkUzNSIgc3Ryb2tlLXdpZHRoPSIxMjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPiA8cGF0aCBkPSJNMjYyIDg1MiBWMzAyIEw1MTIgNTYyIEw3NjIgMzAyIFY4NTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y0RUVEQyIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWRhc2hhcnJheT0iMzYgMzQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPiA8Y2lyY2xlIGN4PSI3NjgiIGN5PSI0MzIiIHI9IjYyIiBmaWxsPSIjMEUxRjE1IiBmaWxsLW9wYWNpdHk9Ii4zNSIvPiA8Y2lyY2xlIGN4PSI3NjIiIGN5PSI0MjIiIHI9IjYyIiBmaWxsPSJ1cmwoI2NvaW4pIiBzdHJva2U9IiMxNDJFMUYiIHN0cm9rZS13aWR0aD0iMTIiLz4gPGNpcmNsZSBjeD0iNzYyIiBjeT0iNDIyIiByPSIzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQTg2QTBFIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iOCIvPiA8Y2lyY2xlIGN4PSI3NjIiIGN5PSI0MjIiIHI9IjE2IiBmaWxsPSIjMTQyRTFGIi8+IDwvc3ZnPg==" alt=""><span>Monify</span></div>
+  <div class="hi"><span class="l">📅 Timp</span><b id="hDate"></b></div>
+  <div class="hi"><span class="l">💵 Numerar</span><b id="hCash"></b></div>
+  <div class="hi"><span class="l">📈 Active</span><b id="hAssets"></b></div>
+  <div class="hi" id="hDebtBox"><span class="l">💳 Datorie</span><b id="hDebt"></b></div>
+  <div class="hi"><span class="l">🎓 Educație</span><b id="hLvl"></b><div class="bar xp"><i id="hXp"></i></div></div>
+  <div class="hi fi"><span class="l">🗽 Libertate financiară · venit pasiv / cheltuieli</span><b id="hFi"></b><div class="bar"><i id="hFiBar"></i></div></div>
+  <div class="hbtns"><button class="btn green sm" id="autoBtn" data-act="auto">⏩ Rutină</button><button class="btn sec sm" data-act="help" title="Tutorial">❓</button><button class="btn sec sm" id="sideBtn" data-act="side">📋</button></div>
+ </header>
+ <div id="main">
+  <div id="stage"><canvas id="cv"></canvas></div>
+  <aside id="side">
+   <section><h3>🎯 Obiective</h3><div id="quests"></div></section>
+   <section><h3>🧾 Facturile lunii</h3><div id="sideBills"></div></section>
+   <section><h3>🔔 Notificări</h3><div class="feed" id="feed"></div></section>
+   <section class="legend"><h3>🕹️ Controale</h3>W A S D / săgeți pentru mers · click sau atinge o clădire ca să mergi acolo · intră pe ușă ca să deschizi meniul.</section>
+  </aside>
+ </div>
+</div>
+<div id="modalBack"><div id="modal"></div></div>
+<div id="toasts"></div>
+<div id="flash"><b id="flashT"></b><span id="flashS"></span></div>
+<script>
+'use strict';
+// ====================== DATE DE JOC ======================
+const W=1200,H=800,KEY='drumul-libertate-v1';
+const MONTHS=['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'];
+const JOBS=[{t:'Asistent junior',sal:4200,weeks:0,lvl:0},{t:'Specialist',sal:6000,weeks:16,lvl:2},{t:'Specialist senior',sal:8500,weeks:40,lvl:4},{t:'Manager',sal:12000,weeks:80,lvl:6}];
+const HOUSING=[{t:'Garsonieră la marginea orașului',rent:1100},{t:'Apartament cu 2 camere',rent:1600},{t:'Apartament cu 3 camere, central',rent:2600}];
+const FOOD=[{t:'Gătesc acasă',c:800},{t:'Mixt: acasă + în oraș',c:1100},{t:'Livrări și restaurante',c:1900}];
+const UTIL=400,TRANSPORT=250;
+const TH=[0,100,250,450,700,1000,1350,1750];
+const ASSETS={
+ savings:{name:'Cont de economii',icon:'🐷',lvl:2,desc:'Dobândă 3%/an, fără risc, retragi oricând. Locul potrivit pentru fondul de urgență.'},
+ bonds:{name:'Obligațiuni de stat',icon:'📜',lvl:3,desc:'Împrumuți statul și primești un cupon de 6%/an, plătit lunar. Risc mic.'},
+ etf:{name:'ETF global',icon:'🌍',lvl:5,mu:0.05,sd:0.16,div:0.02,desc:'Mii de companii într-un singur instrument. Istoric ~7%/an în medie, dar poate scădea 20–30% într-un an rău. Dividend ~2%/an.'},
+ nova:{name:'TechNova (acțiune)',icon:'🚀',lvl:6,mu:0.10,sd:0.45,div:0,desc:'Companie tech fictivă, în creștere. Volatilitate foarte mare, fără dividende.'},
+ energo:{name:'EnergoRom (acțiune)',icon:'⚡',lvl:6,mu:0.03,sd:0.22,div:0.05,desc:'Companie de utilități fictivă. Mai stabilă, dividend ~5%/an.'},
+ agro:{name:'AgroVest (acțiune)',icon:'🌾',lvl:6,mu:0.05,sd:0.30,div:0.03,desc:'Companie agricolă fictivă. Depinde de vreme și de prețuri. Dividend ~3%/an.'}
+};
+const MARKET=['etf','nova','energo','agro'];
+const INVEST_KEYS=['savings','bonds','etf','nova','energo','agro'];
+const LESSONS=[
+ {t:'Bugetarea',i:'🧮',u:'Debitul direct la Bancă și analiza 50/30/20 acasă',
+  b:'<p>Un <b>buget</b> e un plan pentru bani: știi cât intră, cât iese și ce rămâne. Fără buget, salariul „dispare” fără să știi unde.</p><p>O regulă simplă de pornire este <b>50/30/20</b>: 50% pentru nevoi (chirie, mâncare, facturi), 30% pentru dorințe, 20% pentru economii și investiții.</p><p>Dacă cheltuielile sunt mai mari decât venitul, nicio investiție nu te poate salva. Primul pas spre libertate e să cheltui mai puțin decât câștigi.</p>',
+  q:{q:'Câștigi 4.000 lei pe lună. După regula 50/30/20, cât ar trebui să economisești sau să investești?',o:['400 lei','800 lei','1.200 lei','2.000 lei'],c:1,e:'20% din 4.000 = 800 lei.'}},
+ {t:'Economisirea și fondul de urgență',i:'🐷',u:'Contul de economii (3%/an)',
+  b:'<p><b>Plătește-te întâi pe tine:</b> pune bani deoparte imediat ce primești salariul, nu „ce rămâne la final de lună”.</p><p>Un <b>fond de urgență</b> înseamnă 3–6 luni de cheltuieli, ținute într-un loc sigur și ușor de accesat. Când se strică laptopul sau ai o urgență, plătești din fond, nu cu cardul de credit.</p><p>În joc, dacă apare o cheltuială neprevăzută și nu ai numerar, banii se iau automat din contul de economii înainte să ajungi la datorii.</p>',
+  q:{q:'Cheltuielile tale sunt 3.000 lei pe lună. Care e un fond de urgență minim rezonabil?',o:['1.000 lei','3.000 lei','9.000 lei','30.000 lei'],c:2,e:'Minimum 3 luni de cheltuieli: 3 × 3.000 = 9.000 lei.'}},
+ {t:'Dobânda compusă',i:'📈',u:'Obligațiunile de stat (cupon 6%/an)',
+  b:'<p><b>Dobânda compusă</b> înseamnă că primești dobândă și la dobânda primită anterior. Banii tăi încep să facă bani.</p><p>Exemplu: 10.000 lei la 7% pe an devin aproximativ <b>19.700 lei în 10 ani</b> și <b>38.700 lei în 20 de ani</b>, fără să mai adaugi nimic.</p><p><b>Regula lui 72:</b> împarte 72 la randamentul anual și afli în câți ani se dublează banii. Cel mai important ingredient e <b>timpul</b>: cine începe devreme are un avantaj uriaș.</p>',
+  q:{q:'La un randament de 6% pe an, în aproximativ câți ani se dublează banii?',o:['6 ani','12 ani','20 de ani','72 de ani'],c:1,e:'72 ÷ 6 = 12 ani.'}},
+ {t:'Inflația',i:'🎈',u:'Investiția automată lunară (la Bancă)',
+  b:'<p><b>Inflația</b> este creșterea generală a prețurilor. Aceeași sumă cumpără tot mai puțin în timp.</p><p>La o inflație de 4% pe an, 1.000 lei de azi vor avea puterea de cumpărare a aproximativ <b>676 lei peste 10 ani</b>.</p><p><b>Randamentul real</b> = randament − inflație. Banii ținuți „la saltea” pierd valoare în fiecare an. În joc, cheltuielile tale cresc cu 4% în fiecare an nou, iar salariul doar cu 3%.</p>',
+  q:{q:'Contul de economii îți dă 3% pe an, iar inflația este 4%. Care este randamentul real?',o:['+7%','+1%','−1%','0%'],c:2,e:'3% − 4% = −1%: puterea de cumpărare scade puțin.'}},
+ {t:'Diversificarea',i:'🧺',u:'ETF-ul global',
+  b:'<p><b>„Nu pune toate ouăle în același coș.”</b> Dacă îți investești toți banii într-o singură firmă și ea are probleme, pierzi mult.</p><p>Un <b>ETF</b> (fond tranzacționat la bursă) cumpără, într-o singură tranzacție, acțiuni la sute sau mii de companii din mai multe țări, de obicei cu costuri mici.</p><p>Dacă o firmă dă faliment, efectul asupra portofoliului tău este mic. Diversificarea nu elimină riscul, dar îl reduce mult.</p>',
+  q:{q:'Ce face un ETF global?',o:['Garantează un profit de 10% pe an','Deține acțiuni la multe companii din mai multe țări','Investește într-o singură companie mare','Este un cont de economii fără dobândă'],c:1,e:'Un ETF global te face coproprietar, cu sume mici, la foarte multe companii.'}},
+ {t:'Riscul investițional',i:'🎢',u:'Acțiunile individuale',
+  b:'<p>Randamentul mai mare vine aproape mereu cu <b>risc mai mare</b>: valoarea investiției poate urca mult, dar poate și să scadă puternic.</p><p>Pe termen scurt, bursa este imprevizibilă. Pe termen lung, piețele diversificate au crescut istoric, dar <b>nu există garanții</b>.</p><p>Reguli de bază: investește la bursă doar bani de care nu ai nevoie în următorii 5+ ani, păstrează fondul de urgență separat și <b>nu vinde în panică</b> când piața scade.</p>',
+  q:{q:'Bursa scade cu 25% într-o lună. Care este de obicei cea mai proastă reacție pentru un investitor pe termen lung?',o:['Să continue investiția lunară','Să nu facă nimic','Să vândă tot în panică','Să-și verifice fondul de urgență'],c:2,e:'Vânzarea în panică transformă o scădere temporară într-o pierdere definitivă.'}},
+ {t:'Veniturile pasive',i:'🗽',u:'Apartamentul de închiriat',
+  b:'<p>Un <b>venit pasiv</b> vine fără să muncești în acel moment: dobânzi, cupoane, dividende, chirii.</p><p><b>Regula de 4%</b> (o regulă orientativă): dintr-un portofoliu diversificat poți retrage aproximativ 4% pe an. Deci ai nevoie de circa <b>25 × cheltuielile anuale</b>.</p><p>Exemplu: 3.000 lei/lună → 36.000 lei/an → aproximativ 900.000 lei investiți. În joc, bara de libertate financiară folosește exact această regulă, plus chiriile încasate.</p>',
+  q:{q:'Cheltuielile tale anuale sunt 40.000 lei. Ce portofoliu îți trebuie, după regula de 4%?',o:['160.000 lei','400.000 lei','1.000.000 lei','4.000.000 lei'],c:2,e:'40.000 × 25 = 1.000.000 lei.'}}
+];
+const EVENTS=[
+ {t:'📱 Ți s-a spart ecranul telefonului',c:-900},{t:'🦷 Vizită urgentă la dentist',c:-700},{t:'💻 Laptopul s-a defectat',c:-2000},
+ {t:'💍 Nunta unui prieten (darul)',c:-1000},{t:'🚗 Amendă de parcare',c:-300},{t:'🧥 Geaca de iarnă s-a rupt',c:-500},
+ {t:'🎁 Cadou de la bunici',c:500},{t:'📦 Ai vândut online lucruri nefolosite',c:400},{t:'💼 Bonus de performanță la job',c:1200}
+];
+const TUT=[
+ {i:'👋',t:'Bun venit în Monify!',b:'Începi viața de adult cu <b>3.000 lei</b>, un job de <b>Asistent junior</b> și cheltuieli lunare: chirie, mâncare, facturi și transport.<br><br>🎯 <b>Scopul jocului:</b> să ajungi la <b>libertate financiară</b>, momentul în care veniturile din activele tale acoperă cheltuielile lunare și nu mai depinzi doar de salariu.'},
+ {i:'🗺️',t:'Harta orașului',b:'<ul class="tl"><li>🏠 <b>Reședința</b>: bugetul tău, locuința și stilul de viață</li><li>🏢 <b>Biroul</b>: muncești o săptămână și primești salariu</li><li>📚 <b>Biblioteca</b>: studiezi, câștigi XP și deblochezi lecții și instrumente noi</li><li>🏦 <b>Banca</b>: plătești facturi, economisești și investești</li><li>🎰 <b>Cazinoul</b>: riscant… vei vedea de ce</li></ul>'},
+ {i:'🕹️',t:'Cum te miști',b:'Folosește <b>W A S D</b> sau <b>săgețile</b>, sau <b>apasă pe o clădire</b> și personajul merge singur până acolo.<br><br>Când intri pe ușa unei clădiri, se deschide meniul ei.'},
+ {i:'⏳',t:'Timpul e limitat',b:'În fiecare săptămână faci <b>o singură alegere importantă</b>: <b>muncești</b> (bani acum) sau <b>studiezi</b> (oportunități mai bune mai târziu). O lună are 4 săptămâni.<br><br>Promovările la birou cer <b>și experiență, și educație</b>. Banii de azi sau creșterea de mâine? Tu alegi.'},
+ {i:'🧾',t:'Facturile nu așteaptă',b:'La începutul fiecărei luni primești facturile. Ai <b>2 săptămâni</b> să le plătești la Bancă.<br><br>Dacă întârzii, plătești <b>10% penalitate</b>. Dacă nu ai bani, diferența ajunge pe <b>cardul de credit</b>, cu dobândă mare (3% pe lună).'},
+ {i:'🗽',t:'Bara de libertate financiară',b:'Sus vezi cât din cheltuielile lunare sunt acoperite de venituri pasive. Când bara ajunge la <b>100%</b> și nu ai datorii, ai câștigat.<br><br><b>Prima misiune:</b> mergi la 🏦 <b>Bancă</b> și plătește facturile lunii. Ai nevoie de bani? Treci întâi pe la 🏢 <b>Birou</b>.'}
+];
+const QUESTS=[
+ {t:'Plătește facturile lunii la 🏦 Bancă',d:()=>!!S.flags.paidBill},
+ {t:'Lucrează o săptămână la 🏢 Birou',d:()=>S.workWeeks>=1},
+ {t:'Studiază la 📚 Bibliotecă și atinge nivelul 1',d:()=>level()>=1},
+ {t:'Atinge nivelul 2 și deschide un cont de economii',d:()=>S.h.savings>0},
+ {t:'Fond de urgență: 3 luni de cheltuieli în contul de economii',d:()=>S.h.savings>=3*monthlyExpenses()},
+ {t:'Prima investiție: obligațiuni sau ETF',d:()=>S.h.bonds>0||S.h.etf>0},
+ {t:'Obține prima promovare',d:()=>S.job>=1},
+ {t:'Ajungi la 25% libertate financiară',d:()=>fiRatio()>=0.25},
+ {t:'Atinge libertatea financiară (100%)',d:()=>S.won}
+];
+
+// ====================== UTILITARE ======================
+const $=s=>document.querySelector(s);
+const fmt=n=>{const v=Math.round(n);return (v<0?'−':'')+Math.abs(v).toLocaleString('ro-RO')+' lei'};
+function randn(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function dateParts(tw){return{y:Math.floor(tw/48)+1,m:Math.floor(tw/4)%12,w:tw%4+1}}
+function dateLabel(tw=S.tw){const d=dateParts(tw);return `Săpt. ${d.w} · ${MONTHS[d.m]} · Anul ${d.y}`}
+function shortDate(){const d=dateParts(S.tw);return `S${d.w} ${MONTHS[d.m].slice(0,3)}, anul ${d.y}`}
+
+// ====================== STARE ======================
+let S;
+function newState(){
+ return {v:1,tw:0,cash:3000,debt:0,job:0,workWeeks:0,xp:0,seenLevel:0,quiz:{},housing:1,food:1,infl:1,sal:1,bills:[],directDebit:false,
+  h:{savings:0,bonds:0,etf:0,nova:0,energo:0,agro:0},basis:{savings:0,bonds:0,etf:0,nova:0,energo:0,agro:0},rentals:0,
+  auto:{amount:0,asset:'savings'},casino:{visits:[],last:-1,addicted:0,bet:0,won:0,forced:0,addictions:0,last2:null},
+  lastRet:{},lastPassive:0,history:[3000],notes:[],qDone:{},flags:{},stats:{late:0,lateFees:0,studyWeeks:0},
+  won:false,bankrupt:false,tutorialDone:false,promoWarned:-1};
+}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v===1)return o}}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+const level=()=>{let l=0;for(let i=0;i<TH.length;i++)if(S.xp>=TH[i])l=i;return l};
+const isUnlocked=k=>level()>=ASSETS[k].lvl;
+const monthlySalary=()=>JOBS[S.job].sal*S.sal;
+const weeklySalary=()=>monthlySalary()/4;
+const monthlyExpenses=()=>(HOUSING[S.housing].rent+FOOD[S.food].c+UTIL+TRANSPORT)*S.infl;
+const propValue=()=>300000*S.infl;
+const rentNet=()=>1500*S.infl;
+const finAssets=()=>INVEST_KEYS.reduce((a,k)=>a+S.h[k],0);
+const assetsValue=()=>finAssets()+S.rentals*propValue();
+const netWorth=()=>S.cash+assetsValue()-S.debt;
+const passive=()=>0.04*finAssets()/12+S.rentals*rentNet()*0.92;
+const fiRatio=()=>passive()/monthlyExpenses();
+
+// ====================== NOTIFICĂRI ======================
+function toast(t,type='info'){const d=document.createElement('div');d.className='toast '+type;d.innerHTML=t;$('#toasts').appendChild(d);setTimeout(()=>{d.style.transition='opacity .4s';d.style.opacity='0';setTimeout(()=>d.remove(),400)},3800);while($('#toasts').children.length>3)$('#toasts').firstChild.remove()}
+function note(t,type='info',showToast=true){S.notes.unshift({t,type,d:shortDate()});if(S.notes.length>40)S.notes.pop();if(showToast)toast(t,type)}
+function flash(t,s){$('#flashT').textContent=t;$('#flashS').textContent=s||'';const f=$('#flash');f.classList.add('on');clearTimeout(flash.tm);flash.tm=setTimeout(()=>f.classList.remove('on'),autoLeft>0?350:750)}
+
+// ====================== MODALE ======================
+let mq=[],modalOpen=false,curPanel=null,noClose=false,forcedWalking=false,autoLeft=0,autoTimer=null,spinning=false,lessonCtx=null;
+const tabs={bank:'bills',home:'budget'};
+function openModal(html,o={}){
+ noClose=!!o.noClose;curPanel=o.panel||null;
+ $('#modal').innerHTML=(o.title?`<div class="mh"><div class="mi">${o.icon||''}</div><div><h2>${o.title}</h2>${o.sub?`<div class="sub">${o.sub}</div>`:''}</div>${noClose?'':'<button class="x" data-act="close" aria-label="Închide">✕</button>'}</div>`:'')+`<div id="mbody">${html}</div>`;
+ $('#modalBack').classList.add('show');modalOpen=true;$('#modal').scrollTop=0;
+}
+function closeModal(silent){$('#modalBack').classList.remove('show');modalOpen=false;curPanel=null;noClose=false;if(!silent)setTimeout(pump,80)}
+function enqueue(f){mq.push(f)}
+function pump(){
+ if(modalOpen||forcedWalking)return;
+ if(mq.length){mq.shift()();return}
+ if(autoLeft>0&&!autoTimer)autoTimer=setTimeout(continueAuto,380);
+}
+function continueAuto(){autoTimer=null;if(modalOpen||forcedWalking||autoLeft<=0){updateUI();return}autoLeft--;endWeek('work')}
+function startAuto(n){if(n<=0)n=4;autoLeft=n;closeModal(true);toast(`⏩ Rutină: lucrezi ${n} săptămâni la rând.`);updateUI();pump()}
+
+const BINFO={home:{t:'Reședința',i:'🏠',s:'Bugetul tău, locuința și stilul de viață'},office:{t:'Biroul',i:'🏢',s:'Muncești și primești salariu'},library:{t:'Biblioteca',i:'📚',s:'Educație financiară, XP și lecții'},bank:{t:'Banca',i:'🏦',s:'Facturi, economii și investiții'},casino:{t:'Cazinoul',i:'🎰',s:'Jocuri de noroc: risc mare, șanse mici'}};
+function openBuilding(id){if(forcedWalking)return;const b=BINFO[id];openModal(renderPanel(id),{title:b.t,icon:b.i,sub:b.s,panel:id})}
+function refreshPanel(){if(curPanel&&modalOpen)$('#mbody').innerHTML=renderPanel(curPanel);updateUI()}
+function renderPanel(id){return({home:renderHome,office:renderOffice,library:renderLibrary,bank:renderBank,casino:renderCasino})[id]()}
+
+// ====================== LOGICA SĂPTĂMÂNII ======================
+function endWeek(act){
+ const reopen=autoLeft>0?null:curPanel;
+ closeModal(true);
+ let line;
+ if(act==='work'){const p=weeklySalary();S.cash+=p;S.workWeeks++;line=`+${fmt(p)} salariu`}
+ else{S.xp+=100;S.stats.studyWeeks++;line='+100 XP educație financiară'}
+ S.tw++;
+ if(act==='work')checkPromotion();
+ if(S.tw%4===0){monthEnd();if(S.tw%48===0)yearEnd();newBills()}
+ processOverdue();
+ checkLevelUp();
+ if(S.casino.addicted>0)enqueue(forcedCasino);
+ checkEnd();
+ flash(dateLabel(),line);
+ save();updateUI();
+ if(!mq.length&&reopen){setTimeout(()=>{if(!modalOpen&&!forcedWalking)openBuilding(reopen)},420)}
+ else setTimeout(pump,450);
+}
+function checkPromotion(){
+ const nx=JOBS[S.job+1];if(!nx)return;
+ if(S.workWeeks>=nx.weeks){
+  if(level()>=nx.lvl){S.job++;note(`🎉 Promovare! Acum ești <b>${nx.t}</b>. Salariu nou: ${fmt(monthlySalary())}/lună.`,'ok');checkPromotion()}
+  else if(S.promoWarned!==S.job){S.promoWarned=S.job;note(`⬆️ Ai experiența pentru „${nx.t}”, dar îți trebuie nivelul ${nx.lvl} de educație. Mergi la 📚 Bibliotecă!`,'warn')}
+ }
+}
+function checkLevelUp(){
+ const L=level();let up=false;
+ while(S.seenLevel<L){S.seenLevel++;up=true;const i=S.seenLevel-1;note(`🎓 Nivelul ${S.seenLevel}! Lecție nouă: ${LESSONS[i].t}`,'ok',false);enqueue(()=>showLesson(i,true,false))}
+ if(up)checkPromotion();
+}
+function newBills(){
+ const e=S.infl,d=S.tw+2;
+ S.bills=[{n:'Chirie',a:HOUSING[S.housing].rent*e},{n:'Mâncare',a:FOOD[S.food].c*e},{n:'Utilități (curent, gaz, internet)',a:UTIL*e},{n:'Transport',a:TRANSPORT*e}]
+  .map((b,i)=>({n:b.n,a:Math.round(b.a),id:S.tw+'-'+i,due:d,paid:false,late:false}));
+ const tot=S.bills.reduce((a,b)=>a+b.a,0);
+ if(S.directDebit){let all=true;for(const b of S.bills){if(S.cash>=b.a){S.cash-=b.a;b.paid=true;S.flags.paidBill=true}else all=false}
+  note(all?`🤖 Debit direct: facturile lunii (${fmt(tot)}) au fost plătite automat.`:'🤖 Debit direct: numerar insuficient pentru unele facturi! Plătește-le la Bancă în 2 săptămâni.',all?'ok':'warn',!all||autoLeft===0)}
+ else note(`📬 Ai primit facturile lunii: ${fmt(tot)}. Plătește-le la 🏦 Bancă în 2 săptămâni.`,'info');
+}
+function payOrDebt(x){if(S.cash>=x){S.cash-=x;return 0}const short=x-S.cash;S.cash=0;S.debt+=short;return short}
+function applyCost(x){
+ let r={sav:0,debt:0};
+ if(S.cash>=x){S.cash-=x;return r}
+ let rest=x-S.cash;S.cash=0;
+ const fromSav=Math.min(rest,S.h.savings);if(fromSav>0){const ratio=fromSav/S.h.savings;S.basis.savings-=S.basis.savings*ratio;S.h.savings-=fromSav;rest-=fromSav;r.sav=fromSav}
+ if(rest>0){S.debt+=rest;r.debt=rest}
+ return r;
+}
+function processOverdue(){
+ let fees=0,debt=0,names=[];
+ for(const b of S.bills)if(!b.paid&&S.tw>=b.due){
+  const fee=Math.round(b.a*0.1);debt+=payOrDebt(b.a+fee);b.paid=true;b.late=true;S.stats.late++;S.stats.lateFees+=fee;fees+=fee;names.push(b.n.split(' (')[0].toLowerCase());
+ }
+ if(names.length)note(`⏰ Facturi întârziate (${names.join(', ')}) încasate cu ${fmt(fees)} penalitate.`+(debt>0?` ${fmt(debt)} au ajuns pe cardul de credit.`:''),'bad');
+}
+function monthEnd(){
+ const m={interest:0,coupons:0,divs:0,rent:0};
+ m.interest=S.h.savings*0.03/12;S.h.savings+=m.interest;
+ m.coupons=S.h.bonds*0.06/12;S.cash+=m.coupons;
+ const crash=Math.random()<0.025,mk=randn();
+ for(const k of MARKET){
+  const A=ASSETS[k],z=k==='etf'?mk:0.55*mk+0.83*randn();
+  let r=A.mu/12+A.sd/Math.sqrt(12)*z;if(crash)r+=k==='etf'?-0.2:-0.28;r=Math.max(r,-0.8);S.lastRet[k]=r;
+  const v=S.h[k];if(v>0){const d=v*A.div/12;m.divs+=d;S.cash+=d;S.h[k]=v*(1+r)}
+ }
+ if(crash)note('📉 Criză pe bursă! ETF-urile au scăzut ~20%, acțiunile ~30%. Investitorii pe termen lung nu vând în panică.','bad');
+ for(let i=0;i<S.rentals;i++){
+  if(Math.random()<0.08)note('🏚️ Un apartament a stat gol luna aceasta: fără chirie.','warn',false);else m.rent+=rentNet();
+  if(Math.random()<0.05){const c=Math.round(2500*S.infl);applyCost(c);note(`🔧 Reparații la apartamentul închiriat: −${fmt(c)}.`,'warn')}
+ }
+ S.cash+=m.rent;
+ if(S.debt>0){const i=S.debt*0.03;S.debt+=i;note(`💳 Dobândă la cardul de credit: +${fmt(i)} la datorie.`,'bad',autoLeft===0)}
+ if(S.auto.amount>0&&level()>=4&&isUnlocked(S.auto.asset)){
+  if(S.cash>=S.auto.amount){buyRaw(S.auto.asset,S.auto.amount);note(`🤖 Investiție automată: ${fmt(S.auto.amount)} în ${ASSETS[S.auto.asset].name}.`,'ok',false)}
+  else note('🤖 Investiția automată a fost sărită: numerar insuficient.','warn')
+ }
+ if(Math.random()<0.25)randomEvent();
+ S.lastPassive=m.interest+m.coupons+m.divs+m.rent;S.lastParts=m;
+ S.history.push(Math.round(netWorth()));if(S.history.length>300)S.history.shift();
+ note(`📊 Raport lunar: venit pasiv ${fmt(S.lastPassive)}, avere netă ${fmt(netWorth())}.`,'info',false);
+}
+function randomEvent(){
+ const e=EVENTS[Math.floor(Math.random()*EVENTS.length)],v=Math.round(Math.abs(e.c)*S.infl);
+ if(e.c>0){S.cash+=v;note(`${e.t}: +${fmt(v)}`,'ok')}
+ else{const r=applyCost(v);let t=`${e.t}: −${fmt(v)}`;if(r.sav>0)t+=` (${fmt(r.sav)} din fondul de urgență)`;if(r.debt>0)t+=` · ${fmt(r.debt)} pe cardul de credit!`;note(t,r.debt>0?'bad':'warn')}
+}
+function yearEnd(){S.infl*=1.04;S.sal*=1.03;note('🎈 An nou: inflația a scumpit totul cu 4%, iar salariul tău a crescut cu 3%.','warn')}
+function checkEnd(){
+ if(!S.won&&fiRatio()>=1&&S.debt<1){S.won=true;enqueue(winModal)}
+ if(!S.bankrupt&&S.debt>40000){S.bankrupt=true;enqueue(bankruptModal)}
+}
+
+// ====================== BANCĂ: OPERAȚIUNI ======================
+function buyRaw(k,a){S.cash-=a;S.h[k]+=a;S.basis[k]+=a}
+function readAmt(id){const el=document.getElementById(id);const v=el?parseFloat(el.value):NaN;return isFinite(v)&&v>0?v:null}
+function buy(k){if(!isUnlocked(k))return;const a=readAmt('amt-'+k);if(!a)return toast('Introdu o sumă.','warn');if(a>S.cash+0.5)return toast('Nu ai suficient numerar.','bad');buyRaw(k,Math.min(a,S.cash));
+ if(k==='savings')S.flags.saved=true;toast(`${ASSETS[k].icon} Ai investit ${fmt(a)} în ${ASSETS[k].name}.`,'ok');afterAction()}
+function sell(k){const v=S.h[k];if(v<=0)return;let a=readAmt('amt-'+k)||v;a=Math.min(a,v);const ratio=a/v;S.basis[k]-=S.basis[k]*ratio;S.h[k]-=a;if(S.h[k]<0.5){S.h[k]=0;S.basis[k]=0}S.cash+=a;
+ toast(`Ai vândut ${fmt(a)} din ${ASSETS[k].name}.`);afterAction()}
+function afterAction(){checkEnd();save();refreshPanel();if(mq.length&&!modalOpen)pump()}
+function payBill(id){const b=S.bills.find(x=>x.id===id);if(!b||b.paid)return;if(S.cash<b.a)return toast('Nu ai suficient numerar.','bad');S.cash-=b.a;b.paid=true;S.flags.paidBill=true;toast(`✅ Ai plătit: ${b.n}`,'ok');afterAction()}
+function payAll(){const un=S.bills.filter(b=>!b.paid);const tot=un.reduce((a,b)=>a+b.a,0);if(S.cash<tot)return toast('Nu ai suficient numerar pentru toate facturile.','bad');for(const b of un){S.cash-=b.a;b.paid=true}S.flags.paidBill=true;toast(`✅ Ai plătit toate facturile: ${fmt(tot)}`,'ok');afterAction()}
+function payDebt(){if(S.debt<=0)return;let a=readAmt('amt-debt')||S.debt;a=Math.min(a,S.debt,S.cash);if(a<=0)return toast('Nu ai numerar.','bad');S.cash-=a;S.debt-=a;if(S.debt<0.5)S.debt=0;toast(`💳 Ai rambursat ${fmt(a)}.`,'ok');afterAction()}
+
+// ====================== RENDER PANOURI ======================
+function tabBar(p,list){return `<div class="tabs">${list.map(([k,t])=>`<button class="${tabs[p]===k?'on':''}" data-act="tab" data-arg="${p}:${k}">${t}</button>`).join('')}</div>`}
+function renderOffice(){
+ const j=JOBS[S.job],nx=JOBS[S.job+1],L=level();
+ let h=`<div class="kpis"><div class="kpi"><span>Funcție</span><b>${j.t}</b></div><div class="kpi"><span>Salariu net</span><b>${fmt(monthlySalary())}/lună</b></div><div class="kpi"><span>Săptămâni lucrate</span><b>${S.workWeeks}</b></div></div>`;
+ if(nx)h+=`<div class="box"><b>⬆️ Următoarea promovare: ${nx.t}</b> (${fmt(nx.sal*S.sal)}/lună)<br>${S.workWeeks>=nx.weeks?'✅':'⬜'} ${nx.weeks} săptămâni de muncă (${S.workWeeks}/${nx.weeks})<br>${L>=nx.lvl?'✅':'⬜'} Nivelul ${nx.lvl} de educație (ai nivelul ${L})</div>`;
+ else h+=`<div class="box ok">🏆 Ai ajuns în vârful carierei: <b>${j.t}</b>.</div>`;
+ h+=`<p class="hint">Munca îți aduce bani <b>acum</b>. Studiul îți aduce oportunități mai bune <b>mai târziu</b>. O săptămână = o singură alegere.</p>
+ <button class="btn big green" data-act="work">💼 Lucrează o săptămână (+${fmt(weeklySalary())})</button>`;
+ if(S.tw>=8){const left=4-(S.tw%4);h+=`<div class="row" style="margin-top:8px"><button class="btn sec" data-act="autoMonth">⏩ Lucrează restul lunii (${left} săpt.)</button><button class="btn sec" data-act="autoYear">⏭️ Lucrează 12 luni</button></div><p class="hint">Rutina se oprește dacă intervine ceva important. Activează debitul direct la Bancă, altfel facturile vor întârzia.</p>`}
+ else h+=`<p class="hint">🔓 După primele 2 luni deblochezi <b>rutina</b>: lucrezi mai multe săptămâni la rând dintr-un singur click.</p>`;
+ return h;
+}
+function renderLibrary(){
+ const L=level(),max=L>=7;
+ let h=`<div class="kpis"><div class="kpi"><span>Nivel educație</span><b>${L} / 7</b></div><div class="kpi"><span>Experiență</span><b>${S.xp} XP</b></div><div class="kpi"><span>Următorul nivel</span><b>${max?'—':TH[L+1]+' XP'}</b></div></div>`;
+ h+=`<p class="hint">O săptămână de studiu = <b>+100 XP</b>, dar <b>fără salariu</b> în acea săptămână. Fiecare nivel deblochează o lecție și un instrument nou. Răspunde corect la quiz pentru +40 XP.</p>`;
+ h+=max?`<div class="box ok">🎓 Ai parcurs toate lecțiile. Acum aplică ce ai învățat!</div>`:`<button class="btn big violet" data-act="study">📖 Studiază o săptămână (+100 XP)</button>`;
+ h+=`<h3 style="margin:16px 0 4px">Lecții</h3>`+LESSONS.map((x,i)=>{const un=L>=i+1,q=S.quiz[i];return `<div class="lrow ${un?'':'locked'}"><span class="li">${un?x.i:'🔒'}</span><div><b>${x.t}</b><small>${un?'Deblochează: '+x.u:'Se deblochează la nivelul '+(i+1)+' ('+TH[i+1]+' XP)'}</small></div>${un?`<button class="btn sm sec" data-act="lesson" data-arg="${i}">${q?(q.ok?'✅ Recitește':'Recitește'):'Citește + quiz'}</button>`:''}</div>`}).join('');
+ return h;
+}
+function renderBank(){
+ let h=tabBar('bank',[['bills','🧾 Facturi & datorii'],['invest','📈 Economii & investiții'],['auto','🤖 Automatizări']]);
+ const L=level();
+ if(tabs.bank==='bills'){
+  if(S.debt>0)h+=`<div class="box bad"><b>💳 Card de credit: ${fmt(S.debt)}</b><br>Dobândă 3% pe lună (peste 40% pe an!). Datoriile scumpe se plătesc înaintea oricărei investiții.<div class="arow"><input type="number" id="amt-debt" placeholder="Sumă (gol = tot)"><button class="btn sm red" data-act="payDebt" ${S.cash<=0?'disabled':''}>Rambursează</button></div></div>`;
+  const un=S.bills.filter(b=>!b.paid),tot=un.reduce((a,b)=>a+b.a,0);
+  h+=S.bills.map(b=>`<div class="bill ${b.paid?'paid':''}"><div><b>${b.n}</b><small>${b.paid?(b.late?'Plătită cu penalitate':'✅ Plătită'):dueText(b)}</small></div><div class="ba">${fmt(b.a)}</div>${b.paid?'':`<button class="btn sm green" data-act="payBill" data-arg="${b.id}" ${S.cash<b.a?'disabled':''}>Plătește</button>`}</div>`).join('');
+  h+=un.length?`<div class="row end"><span class="hint">Numerar: <b>${fmt(S.cash)}</b></span><button class="btn green" data-act="payAll" ${S.cash<tot?'disabled':''}>Plătește tot (${fmt(tot)})</button></div>`:`<div class="box ok">Toate facturile lunii sunt plătite. 👍</div>`;
+  h+=L>=1?`<div class="box"><div class="row"><button class="btn sm ${S.directDebit?'green':'sec'}" data-act="dd">🤖 Debit direct: ${S.directDebit?'PORNIT':'OPRIT'}</button><span class="hint">Plătește automat facturile la începutul lunii, dacă ai numerar.</span></div></div>`:`<div class="box warn">🔒 <b>Debit direct</b>: se deblochează la nivelul 1 de educație (lecția „Bugetarea”).</div>`;
+ }else if(tabs.bank==='invest'){
+  h+=`<div class="kpis"><div class="kpi"><span>Numerar</span><b>${fmt(S.cash)}</b></div><div class="kpi"><span>Active</span><b>${fmt(assetsValue())}</b></div><div class="kpi"><span>Venit pasiv sustenabil</span><b>${fmt(passive())}/lună</b></div></div>`;
+  h+=`<p class="hint">Educația deblochează instrumente noi, dar <b>nu garantează profit</b>. Randamentele de pe bursă sunt simulate aleator, ca în realitate.</p>`;
+  h+=INVEST_KEYS.map(assetCard).join('');
+  const lockedR=L<7,pv=propValue();
+  h+=`<div class="asset ${lockedR?'locked':''}"><div class="ah"><span class="ai">🏢</span><div><b>Apartament de închiriat</b><small>Preț ${fmt(pv)}. Chirie netă ~${fmt(rentNet())}/lună. Uneori stă gol sau are nevoie de reparații.</small></div><div class="av">${lockedR?'🔒 Nivel 7':S.rentals+' deținute'}</div></div>${lockedR?'<div class="hint">Se deblochează la nivelul 7 de educație.</div>':`<div class="arow"><button class="btn sm green" data-act="buyRent" ${S.cash<pv?'disabled':''}>Cumpără (${fmt(pv)})</button><button class="btn sm sec" data-act="sellRent" ${S.rentals<1?'disabled':''}>Vinde (${fmt(pv*0.95)}, −5% costuri)</button></div>`}</div>`;
+ }else{
+  if(L<4)h+=`<div class="box warn">🔒 Investiția automată lunară se deblochează la nivelul 4 (lecția „Inflația”).</div>`;
+  else{
+   const opts=INVEST_KEYS.filter(isUnlocked);if(!isUnlocked(S.auto.asset))S.auto.asset=opts[0];
+   h+=`<p>Investiția automată înseamnă să pui <b>aceeași sumă în fiecare lună</b>, indiferent ce face piața. Nu mai încerci să „ghicești” momentul potrivit, iar obiceiul lucrează pentru tine.</p>
+   <div class="arow"><input type="number" id="autoAmt" value="${S.auto.amount||''}" placeholder="Sumă lunară"><select id="autoAsset">${opts.map(k=>`<option value="${k}" ${S.auto.asset===k?'selected':''}>${ASSETS[k].icon} ${ASSETS[k].name}</option>`).join('')}</select><button class="btn sm green" data-act="saveAuto">Salvează</button></div>
+   <div class="box ${S.auto.amount>0?'ok':''}">${S.auto.amount>0?`Activ: <b>${fmt(S.auto.amount)}</b> pe lună în <b>${ASSETS[S.auto.asset].name}</b>, la finalul fiecărei luni.`:'Nicio investiție automată activă. Pune 0 ca s-o oprești.'}</div>`;
+  }
+  h+=`<div class="box">🤖 Debit direct pentru facturi: <b>${S.directDebit?'PORNIT':'OPRIT'}</b> (se schimbă din tabul „Facturi & datorii”).</div>`;
+ }
+ return h;
+}
+function dueText(b){const n=b.due-S.tw;return n<=1?'⚠️ Scadentă la finalul acestei săptămâni':`Scadentă în ${n} săptămâni`}
+function assetCard(k){
+ const A=ASSETS[k],locked=!isUnlocked(k),v=S.h[k],pl=v-S.basis[k],lr=S.lastRet[k];
+ return `<div class="asset ${locked?'locked':''}"><div class="ah"><span class="ai">${A.icon}</span><div><b>${A.name}</b><small>${A.desc}</small>${!locked&&lr!==undefined?`<small>Luna trecută: <b class="${lr>=0?'pos':'neg'}">${lr>=0?'+':''}${(lr*100).toFixed(1)}%</b></small>`:''}</div><div class="av">${locked?'🔒 Nivel '+A.lvl:fmt(v)+(v>0&&k!=='savings'&&k!=='bonds'?`<small class="${pl>=0?'pos':'neg'}">${pl>=0?'+':''}${fmt(pl)}</small>`:'')}</div></div>
+ ${locked?`<div class="hint" style="margin-top:4px">Se deblochează la nivelul ${A.lvl} de educație (📚 Bibliotecă).</div>`:`<div class="arow"><input type="number" min="0" step="100" id="amt-${k}" placeholder="Sumă"><button class="btn sm sec" data-act="max" data-arg="${k}">Max</button><button class="btn sm green" data-act="buy" data-arg="${k}">${k==='savings'?'Depune':'Cumpără'}</button><button class="btn sm sec" data-act="sell" data-arg="${k}" ${v<=0?'disabled':''}>${k==='savings'?'Retrage':'Vinde'}</button></div>`}</div>`;
+}
+function renderCasino(){
+ const c=S.casino,add=c.addicted>0,p=add?30:45,recent=c.visits.filter(w=>w>S.tw-4).length,net=c.won-c.bet;
+ let h=add?`<div class="box bad"><b>😵 DEPENDENȚĂ ACTIVĂ: încă ${c.addicted} ${c.addicted===1?'săptămână':'săptămâni'}.</b><br>La finalul fiecărei săptămâni vei fi atras aici și vei paria fără să poți refuza. Șansele tale au scăzut la 30%.</div>`
+  :`<div class="box warn">⚠️ Cazinoul e în joc ca să vezi cum funcționează riscul. <b>Casa câștigă întotdeauna pe termen lung.</b><br>Vizite în ultimele 4 săptămâni: <b>${recent} / 3</b>${recent>=2?' — încă una și apare dependența!':''}</div>`;
+ h+=`<div class="reels" id="reels">${c.last2?c.last2.r:'🍒 🔔 7️⃣'}</div>`;
+ if(c.last2)h+=`<div class="res ${c.last2.win?'pos':'neg'}">${c.last2.win?`Ai câștigat ${fmt(c.last2.a)}!`:`Ai pierdut ${fmt(c.last2.a)}.`}</div>`;
+ h+=`<div class="arow" style="justify-content:center"><input type="number" id="betAmt" min="10" step="10" value="100"><button class="btn sm sec" data-act="betQ" data-arg="50">50</button><button class="btn sm sec" data-act="betQ" data-arg="200">200</button><button class="btn sm sec" data-act="betQ" data-arg="1000">1.000</button><button class="btn sm sec" data-act="betQ" data-arg="all">Tot</button></div>
+ <div style="margin-top:8px"><button class="btn big red" data-act="bet" ${S.cash<10?'disabled':''}>🎰 Pariază (câștig = dublezi miza)</button></div>
+ <div class="kpis" style="margin-top:12px"><div class="kpi"><span>Șansa de câștig</span><b>${p}%</b></div><div class="kpi"><span>Total pariat</span><b>${fmt(c.bet)}</b></div><div class="kpi"><span>Rezultat net</span><b class="${net>=0?'pos':'neg'}">${net>=0?'+':''}${fmt(net)}</b></div></div>
+ <p class="hint">Matematic: la fiecare 100 lei pariați pierzi în medie ${add?40:10} lei. Cu cât joci mai mult, cu atât rezultatul se apropie de această pierdere. Câștigurile ocazionale sunt exact ce te face să revii.</p>`;
+ return h;
+}
+function renderHome(){
+ let h=tabBar('home',[['budget','📊 Buget'],['life','🛋️ Stil de viață'],['game','⚙️ Joc']]);
+ const L=level(),sal=monthlySalary(),e=S.infl,exp=monthlyExpenses();
+ if(tabs.home==='budget'){
+  const lp=S.lastPassive||0,left=sal+lp-exp;
+  h+=`<table class="bt"><tr><td>💼 Salariu (dacă lucrezi toată luna)</td><td class="pos">+${fmt(sal)}</td></tr><tr><td>🌱 Venit pasiv (luna trecută)</td><td class="pos">+${fmt(lp)}</td></tr>
+  <tr><td>🏠 Chirie – ${HOUSING[S.housing].t}</td><td>−${fmt(HOUSING[S.housing].rent*e)}</td></tr><tr><td>🍝 Mâncare – ${FOOD[S.food].t}</td><td>−${fmt(FOOD[S.food].c*e)}</td></tr>
+  <tr><td>💡 Utilități</td><td>−${fmt(UTIL*e)}</td></tr><tr><td>🚌 Transport</td><td>−${fmt(TRANSPORT*e)}</td></tr>
+  <tr class="tot"><td>Rămâne pentru economii și investiții</td><td class="${left>=0?'pos':'neg'}">${fmt(left)}</td></tr></table>`;
+  if(L>=1){const needs=exp/sal,sr=Math.max(0,left)/sal;h+=`<div class="box ${needs<=0.5?'ok':'warn'}"><b>Analiza 50/30/20</b><br>Nevoile tale: <b>${Math.round(needs*100)}%</b> din salariu (ideal ≤ 50%).<br>Poți economisi până la <b>${Math.round(sr*100)}%</b> (ideal ≥ 20%).${needs>0.5?'<br>💡 Poți reduce chiria sau costul mâncării din tabul „Stil de viață”.':''}</div>`}
+  else h+=`<p class="hint">🔒 Analiza 50/30/20 se deblochează la nivelul 1 de educație.</p>`;
+  h+=`<div class="kpis" style="margin-top:10px"><div class="kpi"><span>Avere netă</span><b>${fmt(netWorth())}</b></div><div class="kpi"><span>Obiectiv (25× cheltuieli anuale)</span><b>${fmt(exp*12*25)}</b></div></div>${sparkline(S.history)}`;
+ }else if(tabs.home==='life'){
+  h+=`<h3 style="margin:0 0 6px">Locuința</h3><p class="hint">Chiria e cea mai mare cheltuială fixă. Mutarea costă ${fmt(1000*e)} și se aplică de la luna viitoare.</p>`;
+  h+=HOUSING.map((x,i)=>`<div class="opt ${S.housing===i?'cur':''}"><div><b>${x.t}</b><small>${fmt(x.rent*e)}/lună</small></div>${S.housing===i?'<b>Locuiești aici</b>':`<button class="btn sm sec" data-act="house" data-arg="${i}">Mută-te</button>`}</div>`).join('');
+  h+=`<h3 style="margin:14px 0 6px">Mâncarea</h3>`+FOOD.map((x,i)=>`<div class="opt ${S.food===i?'cur':''}"><div><b>${x.t}</b><small>${fmt(x.c*e)}/lună</small></div>${S.food===i?'<b>Planul tău</b>':`<button class="btn sm sec" data-act="food" data-arg="${i}">Alege</button>`}</div>`).join('');
+ }else{
+  const c=S.casino;
+  h+=`<table class="bt"><tr><td>Timp jucat</td><td>${S.tw} săptămâni</td></tr><tr><td>Săptămâni muncite / studiate</td><td>${S.workWeeks} / ${S.stats.studyWeeks}</td></tr><tr><td>Penalități de întârziere</td><td>${fmt(S.stats.lateFees)}</td></tr><tr><td>Rezultat la cazinou</td><td>${fmt(c.won-c.bet)}</td></tr><tr><td>Episoade de dependență</td><td>${c.addictions}</td></tr></table>
+  <div class="row end"><button class="btn sec" data-act="help">❓ Tutorial</button><button class="btn red" data-act="newgame">🔄 Joc nou</button></div><p class="hint">Jocul se salvează automat în acest browser.</p>`;
+ }
+ return h;
+}
+function sparkline(hs){
+ if(hs.length<2)return '<p class="hint">Graficul averii nete apare după prima lună.</p>';
+ const w=600,h=120,mn=Math.min(0,...hs),mx=Math.max(...hs,1),sx=i=>i/(hs.length-1)*w,sy=v=>h-6-(v-mn)/(mx-mn||1)*(h-12);
+ const pts=hs.map((v,i)=>sx(i).toFixed(1)+','+sy(v).toFixed(1)).join(' ');
+ return `<div class="hint" style="margin-top:6px">Evoluția averii nete (lunar)</div><svg viewBox="0 0 ${w} ${h}" style="width:100%;height:120px;background:#f8fafc;border-radius:12px"><line x1="0" x2="${w}" y1="${sy(0)}" y2="${sy(0)}" stroke="#cbd5e1" stroke-dasharray="4 4"/><polyline points="0,${sy(0)} ${pts} ${w},${sy(0)}" fill="rgba(22,163,74,.12)" stroke="none"/><polyline points="${pts}" fill="none" stroke="#16a34a" stroke-width="3" stroke-linejoin="round"/></svg>`;
+}
+
+// ====================== LECȚII, CAZINOU, FINAL ======================
+function showLesson(i,fromLevel,fromLib){
+ lessonCtx={i,fromLevel,fromLib};const L=LESSONS[i],q=S.quiz[i];
+ const quiz=`<div class="quiz"><h4>❓ Verifică-te (+40 XP)</h4><div>${L.q.q}</div>${L.q.o.map((o,oi)=>{let cls='';if(q){if(oi===L.q.c)cls='right';else if(oi===q.a)cls='wrong'}return `<button class="qopt ${cls}" ${q?'disabled':''} data-act="quiz" data-arg="${i}:${oi}">${o}</button>`}).join('')}${q?`<div class="box ${q.ok?'ok':'warn'}">${q.ok?'✅ Corect! +40 XP. ':'❌ Nu chiar. '}${L.q.e}</div>`:''}</div>`;
+ openModal(`${fromLevel?`<div class="levelup">🎓 Ai ajuns la nivelul ${i+1}!</div>`:''}<div class="lesson">${L.b}</div><div class="box ok">🔓 <b>Deblocat:</b> ${L.u}</div>${quiz}<div class="row end">${fromLib?'<button class="btn sec" data-act="back" data-arg="library">← Bibliotecă</button>':''}<button class="btn" data-act="close">Continuă</button></div>`,{title:`Lecția ${i+1}: ${L.t}`,icon:L.i});
+}
+function registerVisit(){
+ const c=S.casino;if(c.last===S.tw)return false;c.last=S.tw;c.visits.push(S.tw);c.visits=c.visits.filter(w=>w>S.tw-4);
+ if(c.addicted===0&&c.visits.length>=3){c.addicted=4;c.addictions++;c.visits=[];return true}return false;
+}
+const SYM=['🍒','🍋','🔔','⭐','7️⃣','💎'];
+function spin(amount,forced,credit,done){
+ spinning=true;const p=S.casino.addicted>0?0.30:0.45,win=Math.random()<p,trig=forced?false:registerVisit();
+ if(forced)S.casino.last=S.tw;
+ document.querySelectorAll('#mbody button').forEach(b=>b.disabled=true);
+ const iv=setInterval(()=>{const r=document.getElementById('reels');if(r)r.textContent=[0,0,0].map(()=>SYM[Math.random()*6|0]).join(' ')},70);
+ setTimeout(()=>{
+  clearInterval(iv);
+  if(credit)S.debt+=amount;else S.cash-=amount;
+  S.casino.bet+=amount;if(win){S.cash+=amount*2;S.casino.won+=amount*2}
+  let r;if(win){const s=SYM[Math.random()*6|0];r=`${s} ${s} ${s}`}else{let a,b,c;do{a=SYM[Math.random()*6|0];b=SYM[Math.random()*6|0];c=SYM[Math.random()*6|0]}while(a===b&&b===c);r=`${a} ${b} ${c}`}
+  S.casino.last2={win,a:amount,r};spinning=false;save();updateUI();done(win,trig);
+ },1000);
+}
+function bet(){
+ if(spinning)return;const el=document.getElementById('betAmt');let a=Math.floor(parseFloat(el&&el.value)||0);
+ if(a<10)return toast('Miza minimă: 10 lei.','warn');if(a>S.cash)return toast('Nu ai atâția bani.','bad');
+ if(!S.flags.casinoWarn){S.flags.casinoWarn=true}
+ spin(a,false,false,(win,trig)=>{if(trig)addictionModal();else{refreshPanel();checkEnd()}});
+}
+function addictionModal(){
+ note('😵 Ai dezvoltat o dependență de jocuri de noroc!','bad',false);
+ openModal(`<div class="box bad"><b>Ai vizitat cazinoul de 3 ori într-o lună.</b> Ce părea o distracție nevinovată a devenit un obicei.</div>
+ <div class="lesson"><p>În următoarele <b>4 săptămâni</b>:</p><ul class="tl"><li>la finalul fiecărei săptămâni vei fi atras la cazinou și vei paria <b>fără să poți refuza</b>;</li><li>șansele tale de câștig scad de la 45% la <b>30%</b>, pentru că deciziile luate sub impuls sunt tot mai proaste;</li><li>dacă rămâi fără numerar, vei paria pe credit.</li></ul>
+ <p>Așa funcționează o dependență: pierzi controlul asupra unei decizii pe care înainte o luai liber. În viața reală, dependența de jocuri de noroc este o problemă serioasă. Dacă tu sau cineva apropiat simte că nu se mai poate opri, vorbiți cu un părinte, un profesor sau consilierul școlar.</p></div>
+ <div class="row end"><button class="btn red" data-act="close">Am înțeles</button></div>`,{title:'Dependență',icon:'😵',noClose:true});
+}
+function forcedCasino(){
+ if(S.casino.addicted<=0){pump();return}
+ forcedWalking=true;player.path=null;toast('😵 Nu te poți abține… pornești spre cazinou.','bad');
+ walkToBuilding(BLD.casino,()=>{forcedWalking=false;openForced()},1.9);
+}
+function openForced(){
+ let a,credit=false;if(S.cash>=150)a=Math.min(Math.floor(S.cash),Math.round(Math.max(100,S.cash*0.2)/10)*10);else{a=200;credit=true}
+ S.casino.pend={a,credit};
+ openModal(`<div class="box bad"><b>Nu te poți abține.</b> Dependența te-a adus din nou aici. Mai sunt ${S.casino.addicted} ${S.casino.addicted===1?'săptămână':'săptămâni'} până scapi.</div><div class="reels" id="reels">🎰 🎰 🎰</div><p style="text-align:center">Miza de data aceasta: <b>${fmt(a)}</b>${credit?'<br><b>Nu mai ai numerar, așa că pariezi pe cardul de credit.</b>':''}</p><button class="btn big red" data-act="forcedBet">🎰 Pariază ${fmt(a)}</button>`,{title:'Cazinoul',icon:'🎰',sub:'Dependență activă: nu poți pleca',noClose:true});
+}
+function forcedBet(){
+ if(spinning||!S.casino.pend)return;const {a,credit}=S.casino.pend;S.casino.forced++;
+ spin(a,true,credit,(win)=>{
+  S.casino.pend=null;const c=S.casino;
+  $('#mbody').innerHTML=`<div class="reels">${c.last2.r}</div><div class="res ${win?'pos':'neg'}">${win?`Ai câștigat ${fmt(a)}… și creierul tău vrea mai mult.`:`Ai pierdut ${fmt(a)}.`}</div><div class="kpis"><div class="kpi"><span>Total pariat</span><b>${fmt(c.bet)}</b></div><div class="kpi"><span>Rezultat net</span><b class="${c.won-c.bet>=0?'pos':'neg'}">${fmt(c.won-c.bet)}</b></div></div><button class="btn big sec" data-act="forcedDone">Pleacă</button>`;
+ });
+}
+function forcedDone(){
+ const c=S.casino;c.addicted=Math.max(0,c.addicted-1);
+ if(c.addicted===0){c.visits=[];note('🌤️ Ai ieșit din dependență. Ține minte cât te-a costat.','ok');const net=c.won-c.bet;
+  enqueue(()=>openModal(`<div class="box ok"><b>Ai trecut de perioada de dependență.</b></div><p>Rezultatul tău total la cazinou: <b class="${net>=0?'pos':'neg'}">${fmt(net)}</b>. Banii aceștia puteau lucra pentru tine, cu dobândă compusă, ani la rând.</p><p class="hint">Atenție: dacă revii de 3 ori într-o lună, ciclul se reia.</p><div class="row end"><button class="btn" data-act="close">Continuă</button></div>`,{title:'Recuperare',icon:'🌤️'}))}
+ save();updateUI();checkEnd();closeModal();
+}
+function winModal(){
+ const d=dateParts(S.tw);
+ openModal(`<div class="tutbig">🗽</div><h2 style="text-align:center;margin:4px 0 10px">Ai atins libertatea financiară!</h2><p style="text-align:center">Veniturile pasive (<b>${fmt(passive())}/lună</b>) acoperă acum cheltuielile tale (<b>${fmt(monthlyExpenses())}/lună</b>). Munca devine o alegere, nu o obligație.</p>
+ <table class="bt"><tr><td>Timp</td><td>${d.y-1} ani și ${d.m} luni</td></tr><tr><td>Avere netă</td><td>${fmt(netWorth())}</td></tr><tr><td>Săptămâni muncite / studiate</td><td>${S.workWeeks} / ${S.stats.studyWeeks}</td></tr><tr><td>Penalități plătite</td><td>${fmt(S.stats.lateFees)}</td></tr><tr><td>Rezultat la cazinou</td><td>${fmt(S.casino.won-S.casino.bet)}</td></tr></table>
+ <div class="row end"><button class="btn sec" data-act="newgame">🔄 Joc nou</button><button class="btn green" data-act="close">Continuă să joci</button></div>`,{title:'Felicitări!',icon:'🏆'});
+}
+function bankruptModal(){
+ openModal(`<div class="box bad"><b>Datoria ta a depășit ${fmt(40000)}.</b></div><p>Dobânda de 3% pe lună face ca datoria să crească singură, mai repede decât poți plăti. În viața reală, asta poate duce la executare silită și la ani întregi de rambursări.</p><p><b>Ce ar fi ajutat:</b> un fond de urgență, cheltuieli mai mici decât venitul, plata facturilor la timp și evitarea cazinoului.</p><div class="row end"><button class="btn red" data-act="newgame">🔄 Ia-o de la capăt</button><button class="btn sec" data-act="close">Continuă și încearcă să ieși din datorii</button></div>`,{title:'Insolvență',icon:'📉'});
+}
+function showTutorial(i){
+ const t=TUT[i],last=i===TUT.length-1;
+ openModal(`<div class="tutbig">${t.i}</div><h2 style="text-align:center;margin:6px 0 12px">${t.t}</h2><div class="lesson">${t.b}</div><div class="tutdots">${TUT.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><div class="row end">${i>0?`<button class="btn sec" data-act="tut" data-arg="${i-1}">← Înapoi</button>`:''}${last?'<button class="btn green" data-act="tutDone">Începe jocul 🚀</button>':`<button class="btn" data-act="tut" data-arg="${i+1}">Mai departe →</button>`}</div>`,{noClose:!S.tutorialDone});
+}
+
+// ====================== UI LATERAL ======================
+let questsReady=false;
+function updateUI(){
+ $('#hDate').textContent=dateLabel();$('#hCash').textContent=fmt(S.cash);$('#hAssets').textContent=fmt(assetsValue());
+ $('#hDebt').textContent=fmt(S.debt);$('#hDebtBox').classList.toggle('bad',S.debt>0);
+ const L=level();$('#hLvl').textContent='Nivel '+L+(L>=7?' (max)':` · ${S.xp} XP`);$('#hXp').style.width=(L>=7?100:(S.xp-TH[L])/(TH[L+1]-TH[L])*100)+'%';
+ const r=fiRatio();$('#hFi').textContent=`${fmt(passive())} / ${fmt(monthlyExpenses())} pe lună · ${Math.floor(r*100)}%`;$('#hFiBar').style.width=Math.min(100,r*100)+'%';
+ const ab=$('#autoBtn');ab.style.display=S.tw>=8?'':'none';if(autoLeft>0){ab.textContent=`⏹ Oprește (${autoLeft})`;ab.dataset.act='stopAuto';ab.className='btn amber sm'}else{ab.textContent='⏩ Rutină';ab.dataset.act='auto';ab.className='btn green sm'}
+ let firstOpen=-1;
+ $('#quests').innerHTML=QUESTS.map((q,i)=>{const d=q.d();if(d&&!S.qDone[i]){S.qDone[i]=true;if(questsReady)toast('🎯 Obiectiv îndeplinit: '+q.t,'ok')}if(!S.qDone[i]&&firstOpen<0)firstOpen=i;return {q,i,done:!!S.qDone[i]}}).map(o=>`<div class="q ${o.done?'done':''} ${o.i===firstOpen?'cur':''}"><span>${o.done?'✅':o.i===firstOpen?'👉':'⬜'}</span><span>${o.q.t}</span></div>`).join('');
+ questsReady=true;
+ $('#sideBills').innerHTML=S.bills.map(b=>`<div class="sbill ${b.paid?'paid':''}"><span>${b.paid?'✅':'⏳'} ${b.n.split(' (')[0]}</span><b>${fmt(b.a)}</b></div>`).join('')+(S.bills.some(b=>!b.paid)?`<div class="hint" style="margin-top:4px">Scadență: ${dueText(S.bills.find(b=>!b.paid)).replace('⚠️ ','')} · plătește la 🏦 Bancă</div>`:'');
+ $('#feed').innerHTML=S.notes.slice(0,14).map(n=>`<div class="${n.type}"><small>${n.d}</small>${n.t}</div>`).join('')||'<div>Nicio notificare încă.</div>';
+}
+
+// ====================== ACȚIUNI (click) ======================
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;act(el.dataset.act,el.dataset.arg,el)});
+function act(a,g,el){
+ switch(a){
+  case 'close':closeModal();break;
+  case 'tab':{const [p,t]=g.split(':');tabs[p]=t;refreshPanel();break}
+  case 'work':endWeek('work');break;
+  case 'study':endWeek('study');break;
+  case 'autoMonth':case 'auto':startAuto(4-(S.tw%4));break;
+  case 'autoYear':startAuto(48);break;
+  case 'stopAuto':autoLeft=0;clearTimeout(autoTimer);autoTimer=null;updateUI();toast('Rutina a fost oprită.');break;
+  case 'payBill':payBill(g);break;
+  case 'payAll':payAll();break;
+  case 'payDebt':payDebt();break;
+  case 'dd':S.directDebit=!S.directDebit;toast(S.directDebit?'🤖 Debit direct pornit: facturile se plătesc automat la începutul lunii.':'Debit direct oprit.');afterAction();break;
+  case 'max':{const i=document.getElementById('amt-'+g);if(i)i.value=Math.floor(S.cash);break}
+  case 'buy':buy(g);break;
+  case 'sell':sell(g);break;
+  case 'buyRent':{const pv=propValue();if(level()<7||S.cash<pv)return;S.cash-=pv;S.rentals++;toast('🏢 Ai cumpărat un apartament de închiriat!','ok');afterAction();break}
+  case 'sellRent':{if(S.rentals<1)return;S.rentals--;S.cash+=propValue()*0.95;toast('Ai vândut apartamentul.');afterAction();break}
+  case 'saveAuto':{const v=parseFloat(document.getElementById('autoAmt').value)||0;S.auto.amount=Math.max(0,Math.round(v));S.auto.asset=document.getElementById('autoAsset').value;toast(S.auto.amount>0?'🤖 Investiția automată a fost setată.':'Investiția automată a fost oprită.','ok');afterAction();break}
+  case 'house':{const i=+g,c=Math.round(1000*S.infl);if(S.cash<c)return toast('Nu ai bani pentru mutare.','bad');S.cash-=c;S.housing=i;note(`🏠 Te-ai mutat: ${HOUSING[i].t}. Noua chirie se aplică de luna viitoare.`,'ok');afterAction();break}
+  case 'food':S.food=+g;note(`🍝 Plan nou de mâncare: ${FOOD[+g].t} (de luna viitoare).`,'ok');afterAction();break;
+  case 'lesson':showLesson(+g,false,true);break;
+  case 'quiz':{const [i,oi]=g.split(':').map(Number);if(S.quiz[i])return;const ok=oi===LESSONS[i].q.c;S.quiz[i]={a:oi,ok};if(ok)S.xp+=40;checkLevelUp();save();updateUI();showLesson(i,lessonCtx.fromLevel,lessonCtx.fromLib);break}
+  case 'back':openBuilding(g);break;
+  case 'bet':bet();break;
+  case 'betQ':{const i=document.getElementById('betAmt');if(i)i.value=g==='all'?Math.floor(S.cash):g;break}
+  case 'forcedBet':forcedBet();break;
+  case 'forcedDone':forcedDone();break;
+  case 'tut':showTutorial(+g);break;
+  case 'tutDone':S.tutorialDone=true;save();closeModal();break;
+  case 'help':showTutorial(0);break;
+  case 'side':$('#side').classList.toggle('open');break;
+  case 'newgame':if(el.dataset.ok){mq=[];autoLeft=0;S=newState();newBills();player.x=START.x;player.y=START.y;player.path=null;questsReady=false;save();updateUI();showTutorial(0)}else{el.dataset.ok=1;el.textContent='Sigur? Apasă din nou'}break;
+ }
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalOpen&&!noClose)closeModal()});
+
+// ====================== HARTA ======================
+const BUILDINGS=[
+ {id:'home',x:60,y:110,w:240,h:220,door:{x:180,y:330}},
+ {id:'library',x:330,y:90,w:200,h:240,door:{x:430,y:330}},
+ {id:'bank',x:700,y:100,w:240,h:230,door:{x:820,y:330}},
+ {id:'office',x:110,y:470,w:270,h:290,door:{x:245,y:470}},
+ {id:'casino',x:700,y:470,w:300,h:240,door:{x:850,y:470}}
+];
+const BLD={};BUILDINGS.forEach(b=>BLD[b.id]=b);
+const START={x:180,y:352};
+const player={x:START.x,y:START.y,dir:Math.PI/2,path:null,onArrive:null,speedMul:1,moving:false,anim:0};
+const PR=14,SPD=240;
+const approach=b=>({x:b.door.x,y:b.door.y<400?b.door.y+20:b.door.y-20});
+function hitBuilding(x,y,pad=0){return BUILDINGS.find(b=>x>b.x-pad&&x<b.x+b.w+pad&&y>b.y-pad&&y<b.y+b.h+pad)}
+function blocked(x,y){if(x<PR||y<PR||x>W-PR||y>H-PR)return true;return !!hitBuilding(x,y,PR-2)}
+let doorCool=0;
+function move(dx,dy){
+ let moved=false;
+ if(!blocked(player.x+dx,player.y)){player.x+=dx;moved=true}
+ if(!blocked(player.x,player.y+dy)){player.y+=dy;moved=true}
+ else if(dy!==0&&doorCool<=0&&!modalOpen){const b=hitBuilding(player.x,player.y+dy,PR-2);if(b&&Math.abs(player.x-b.door.x)<30){doorCool=0.8;keys.clear();openBuilding(b.id)}}
+ return moved;
+}
+function planPath(t){
+ const pts=[],p={x:player.x,y:player.y};
+ if(Math.abs(p.y-400)>55){
+  const minY=Math.min(p.y,400),maxY=Math.max(p.y,400);
+  const crosses=BUILDINGS.some(b=>p.x>b.x-PR&&p.x<b.x+b.w+PR&&b.y<maxY&&b.y+b.h>minY);
+  if(crosses)pts.push({x:610,y:p.y});
+  pts.push({x:crosses?610:p.x,y:400});
+ }
+ pts.push({x:t.x,y:400});pts.push(t);return pts;
+}
+function walkToBuilding(b,cb,mul=1){player.path=planPath(approach(b));player.onArrive=cb;player.speedMul=mul}
+const keys=new Set();
+const KM={arrowleft:'l',a:'l',arrowright:'r',d:'r',arrowup:'u',w:'u',arrowdown:'dn',s:'dn'};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;const k=KM[e.key.toLowerCase()];if(k){keys.add(k);if(!modalOpen)e.preventDefault()}});
+addEventListener('keyup',e=>{const k=KM[e.key.toLowerCase()];if(k)keys.delete(k)});
+addEventListener('blur',()=>keys.clear());
+
+const cv=$('#cv'),ctx=cv.getContext('2d');
+let view={s:1,cx:0,cy:0,vw:0,vh:0,dpr:1},hover=null,clickMark=null;
+function resize(){const r=$('#stage').getBoundingClientRect();view.vw=r.width;view.vh=r.height;view.dpr=Math.min(2,devicePixelRatio||1);cv.width=r.width*view.dpr;cv.height=r.height*view.dpr}
+addEventListener('resize',resize);
+function toWorld(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/view.s+view.cx,y:(e.clientY-r.top)/view.s+view.cy}}
+cv.addEventListener('pointerdown',e=>{
+ if(modalOpen||forcedWalking)return;const p=toWorld(e);const b=hitBuilding(p.x,p.y,6);
+ $('#side').classList.remove('open');
+ if(b)walkToBuilding(b,()=>openBuilding(b.id));
+ else{player.path=[{x:p.x,y:p.y}];player.onArrive=null;player.speedMul=1;clickMark={x:p.x,y:p.y,t:0}}
+});
+cv.addEventListener('pointermove',e=>{const p=toWorld(e);const b=hitBuilding(p.x,p.y,6);hover=b?b.id:null});
+cv.addEventListener('pointerleave',()=>hover=null);
+
+// mașini decorative
+const CAR_COLORS=['#ef4444','#f59e0b','#3b82f6','#10b981','#8b5cf6','#f8fafc','#0ea5e9'];
+const cars=[{x:100,y:378,v:-120,c:0},{x:700,y:378,v:-150,c:2},{x:300,y:422,v:130,c:3},{x:950,y:422,v:110,c:1},{x:590,y:100,v:100,c:4,vert:true},{x:630,y:650,v:-120,c:6,vert:true}];
+
+// strat static
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function tree(g,x,y,r){g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.arc(x+5,y+6,r,0,7);g.fill();g.fillStyle='#3f8f3a';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='#5fb050';g.beginPath();g.arc(x-r*.25,y-r*.25,r*.65,0,7);g.fill();g.fillStyle='rgba(255,255,255,.15)';g.beginPath();g.arc(x-r*.4,y-r*.4,r*.25,0,7);g.fill()}
+function parkedCar(g,x,y,c,vert){g.save();g.translate(x,y);if(vert)g.rotate(Math.PI/2);g.fillStyle='rgba(0,0,0,.2)';rr(g,-20,-9,44,22,6);g.fill();g.fillStyle=c;rr(g,-22,-11,44,22,6);g.fill();g.fillStyle='rgba(30,41,59,.75)';rr(g,-6,-8,16,16,3);g.fill();g.restore()}
+let staticCv;
+function buildStatic(){
+ staticCv=document.createElement('canvas');staticCv.width=W*2;staticCv.height=H*2;const g=staticCv.getContext('2d');g.scale(2,2);
+ const rnd=mulberry(11);
+ g.fillStyle='#9fd18b';g.fillRect(0,0,W,H);
+ for(let i=0;i<1100;i++){g.fillStyle=rnd()<.55?'rgba(70,130,50,.16)':'rgba(255,255,255,.12)';g.beginPath();g.arc(rnd()*W,rnd()*H,1+rnd()*2.4,0,7);g.fill()}
+ // parc
+ g.fillStyle='#b4e3a0';rr(g,395,482,150,300,18);g.fill();
+ g.strokeStyle='#e9dcb2';g.lineWidth=12;g.lineCap='round';g.beginPath();g.moveTo(470,470);g.bezierCurveTo(430,560,520,600,470,640);g.bezierCurveTo(430,690,500,740,470,790);g.stroke();
+ g.fillStyle='#6fbfe6';g.beginPath();g.ellipse(440,600,34,22,0.3,0,7);g.fill();g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=2;g.stroke();
+ g.fillStyle='#8b5e3c';g.fillRect(500,560,22,8);g.fillRect(420,700,22,8);
+ // parcare
+ g.fillStyle='#c9ced6';rr(g,990,110,180,210,10);g.fill();g.strokeStyle='#fff';g.lineWidth=2;
+ for(let i=0;i<5;i++){g.beginPath();g.moveTo(1000,140+i*38);g.lineTo(1060,140+i*38);g.stroke();g.beginPath();g.moveTo(1100,140+i*38);g.lineTo(1160,140+i*38);g.stroke()}
+ parkedCar(g,1030,159,'#f97316');parkedCar(g,1130,197,'#64748b');parkedCar(g,1030,235,'#22c55e');parkedCar(g,1130,273,'#e11d48');
+ g.fillStyle='#2563eb';rr(g,1068,118,24,24,5);g.fill();g.fillStyle='#fff';g.font='bold 16px Nunito, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('P',1080,131);
+ // trotuare și drumuri
+ g.fillStyle='#d9d4c7';g.fillRect(0,332,W,18);g.fillRect(0,450,W,18);g.fillRect(552,0,18,H);g.fillRect(650,0,18,H);
+ g.fillStyle='#4a5260';g.fillRect(0,350,W,100);g.fillRect(570,0,80,H);
+ g.fillStyle='#525b6a';g.fillRect(570,350,80,100);
+ g.strokeStyle='#f1f5f9';g.lineWidth=3;g.setLineDash([22,18]);
+ g.beginPath();g.moveTo(0,400);g.lineTo(540,400);g.moveTo(680,400);g.lineTo(W,400);g.moveTo(610,0);g.lineTo(610,320);g.moveTo(610,480);g.lineTo(610,H);g.stroke();g.setLineDash([]);
+ g.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<8;i++){g.fillRect(540,356+i*12,24,6);g.fillRect(656,356+i*12,24,6);g.fillRect(576+i*9.5,322,5,24);g.fillRect(576+i*9.5,456,5,24)}
+ // copaci
+ [[38,70,20],[312,58,16],[560,40,0],[680,60,18],[965,62,20],[1185,360,0],[60,520,22],[62,640,20],[60,745,18],[420,520,16],[525,520,14],[525,730,16],[415,765,14],[1050,520,22],[1130,600,24],[1060,700,20],[1160,740,18],[1185,500,14],[1010,770,14],[300,50,0],[1180,60,16],[540,60,0]].forEach(([x,y,r])=>{if(r)tree(g,x,y,r)});
+ // clădiri
+ for(const b of BUILDINGS)drawBuilding(g,b);
+}
+function drawBuilding(g,b){
+ const {x,y,w,h}=b;
+ g.fillStyle='rgba(0,0,0,.2)';rr(g,x+9,y+11,w,h,10);g.fill();
+ if(b.id==='home'){
+  g.fillStyle='#d9694c';rr(g,x,y,w,h,10);g.fill();g.fillStyle='#ec8463';rr(g,x,y,w,h/2,10);g.fill();g.fillRect(x,y+h/2-10,w,10);
+  g.strokeStyle='rgba(0,0,0,.12)';g.lineWidth=1.5;for(let i=14;i<h;i+=14){g.beginPath();g.moveTo(x+6,y+i);g.lineTo(x+w-6,y+i);g.stroke()}
+  g.strokeStyle='#a8452f';g.lineWidth=4;g.beginPath();g.moveTo(x+4,y+h/2);g.lineTo(x+w-4,y+h/2);g.stroke();
+  g.fillStyle='#7c3f2f';g.fillRect(x+w*.74,y+28,24,28);g.fillStyle='#4b2a20';g.fillRect(x+w*.74+4,y+32,16,8);
+  g.fillStyle='#8b5e3c';rr(g,b.door.x-24,y+h-10,48,16,4);g.fill();
+  g.fillStyle='#7bc96f';g.fillRect(x+10,y+h-8,50,10);g.fillRect(x+w-60,y+h-8,50,10);
+ }else if(b.id==='library'){
+  g.fillStyle='#b38b6d';rr(g,x,y,w,h,10);g.fill();g.fillStyle='#c9a284';rr(g,x+10,y+10,w-20,h-46,8);g.fill();
+  g.fillStyle='#e8dcc8';g.beginPath();g.arc(x+w/2,y+h/2-24,42,0,7);g.fill();g.strokeStyle='#a68466';g.lineWidth=3;g.stroke();
+  g.strokeStyle='rgba(120,90,60,.35)';g.lineWidth=2;for(let a=0;a<8;a++){g.beginPath();g.moveTo(x+w/2,y+h/2-24);g.lineTo(x+w/2+Math.cos(a*Math.PI/4)*42,y+h/2-24+Math.sin(a*Math.PI/4)*42);g.stroke()}
+  g.fillStyle='#f5efe4';g.fillRect(x+6,y+h-30,w-12,30);g.fillStyle='#d6c7ad';for(let i=0;i<7;i++){g.beginPath();g.arc(x+22+i*(w-44)/6,y+h-15,7,0,7);g.fill()}
+ }else if(b.id==='bank'){
+  g.fillStyle='#dbe3ec';rr(g,x,y,w,h,10);g.fill();g.strokeStyle='#b6c2d1';g.lineWidth=6;rr(g,x+8,y+8,w-16,h-16,8);g.stroke();
+  g.fillStyle='#aab6c5';g.fillRect(x+24,y+24,30,20);g.fillRect(x+w-54,y+24,30,20);
+  g.fillStyle='#fff';g.fillRect(x+6,y+h-30,w-12,30);g.fillStyle='#cbd5e1';for(let i=0;i<8;i++)g.fillRect(x+16+i*(w-40)/7,y+h-28,8,26);
+  g.fillStyle='#f5c542';g.beginPath();g.arc(x+w/2,y+h/2-14,44,0,7);g.fill();g.strokeStyle='#d4a017';g.lineWidth=4;g.stroke();
+ }else if(b.id==='office'){
+  g.fillStyle='#475569';rr(g,x,y,w,h,10);g.fill();g.fillStyle='#7dd3fc';rr(g,x+12,y+40,w-24,h-56,6);g.fill();
+  g.strokeStyle='rgba(15,23,42,.35)';g.lineWidth=2;for(let i=x+12;i<x+w-12;i+=30){g.beginPath();g.moveTo(i,y+40);g.lineTo(i,y+h-16);g.stroke()}for(let j=y+40;j<y+h-16;j+=30){g.beginPath();g.moveTo(x+12,j);g.lineTo(x+w-12,j);g.stroke()}
+  g.fillStyle='rgba(255,255,255,.25)';g.beginPath();g.moveTo(x+12,y+40);g.lineTo(x+90,y+40);g.lineTo(x+12,y+140);g.fill();
+  g.fillStyle='#334155';g.beginPath();g.arc(x+w-50,y+h-60,30,0,7);g.fill();g.strokeStyle='#facc15';g.lineWidth=3;g.stroke();g.fillStyle='#facc15';g.font='900 26px Nunito, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('H',x+w-50,y+h-58);
+  g.fillStyle='#0ea5e9';rr(g,b.door.x-30,y-6,60,18,5);g.fill();
+ }else if(b.id==='casino'){
+  g.fillStyle='#6b1414';rr(g,x,y,w,h,12);g.fill();g.fillStyle='#8f1d1d';rr(g,x+14,y+14,w-28,h-28,10);g.fill();
+  g.strokeStyle='#fbbf24';g.lineWidth=4;rr(g,x+14,y+14,w-28,h-28,10);g.stroke();
+  g.fillStyle='#fbbf24';for(let i=0;i<14;i++){g.beginPath();g.arc(x+30+i*(w-60)/13,y+h-26,3,0,7);g.fill()}
+  g.fillStyle='#b91c1c';rr(g,b.door.x-36,y-8,72,20,6);g.fill();g.strokeStyle='#fbbf24';g.lineWidth=2;g.stroke();
+ }
+}
+// desen dinamic
+let T=0;
+function drawPlayer(g){
+ const {x,y}=player,a=player.dir,bob=player.moving?Math.sin(player.anim)*2.5:0;
+ g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(x+3,y+6,15,11,0,0,7);g.fill();
+ g.save();g.translate(x,y);g.rotate(a);
+ g.fillStyle='#f2c6a0';g.beginPath();g.arc(6,-12+bob,4.5,0,7);g.arc(6,12-bob,4.5,0,7);g.fill();
+ g.fillStyle='#2563eb';g.beginPath();g.ellipse(0,0,8,14,0,0,7);g.fill();
+ g.fillStyle='#f2c6a0';g.beginPath();g.arc(2,0,8,0,7);g.fill();
+ g.fillStyle='#3b2416';g.beginPath();g.arc(0,0,8.2,Math.PI*0.55,Math.PI*1.45);g.fill();g.beginPath();g.arc(-1,0,7,0,7);g.fill();
+ g.restore();
+ g.fillStyle='rgba(255,255,255,.92)';rr(g,x-14,y-34,28,16,8);g.fill();g.fillStyle='#1f2a37';g.font='800 11px Nunito, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Tu',x,y-26);
+}
+function drawCar(g,c){g.save();g.translate(c.x,c.y);if(c.vert)g.rotate(c.v>0?Math.PI/2:-Math.PI/2);else if(c.v<0)g.rotate(Math.PI);
+ g.fillStyle='rgba(0,0,0,.25)';rr(g,-21,-8,46,22,6);g.fill();g.fillStyle=CAR_COLORS[c.c];rr(g,-23,-11,46,22,6);g.fill();
+ g.fillStyle='rgba(30,41,59,.8)';rr(g,2,-8,10,16,3);g.fill();rr(g,-16,-8,8,16,3);g.fill();g.fillStyle='#fde68a';g.fillRect(20,-9,3,5);g.fillRect(20,4,3,5);g.restore()}
+function bubble(g,x,y,txt,col){const b=Math.sin(T*5)*4;g.fillStyle=col;g.beginPath();g.arc(x,y+b,15,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.stroke();g.fillStyle='#fff';g.font='900 17px Nunito, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,x,y+b+1)}
+function render(){
+ const {vw,vh,dpr}=view;const fit=Math.min(vw/W,vh/H);const s=Math.max(fit,Math.min(0.85,vw/560,vh/440));view.s=s;
+ const vwW=vw/s,vhW=vh/s;
+ view.cx=W<=vwW?-(vwW-W)/2:Math.max(0,Math.min(W-vwW,player.x-vwW/2));
+ view.cy=H<=vhW?-(vhW-H)/2:Math.max(0,Math.min(H-vhW,player.y-vhW/2));
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#8cc17a';ctx.fillRect(0,0,vw,vh);
+ ctx.setTransform(dpr*s,0,0,dpr*s,-view.cx*s*dpr,-view.cy*s*dpr);
+ ctx.drawImage(staticCv,0,0,W,H);
+ for(const c of cars)drawCar(ctx,c);
+ // neon cazinou
+ const cb=BLD.casino,add=S.casino.addicted>0;ctx.save();ctx.shadowColor=add?'#ef4444':`hsl(${(T*80)%360},100%,60%)`;ctx.shadowBlur=18;ctx.strokeStyle=add?`rgba(239,68,68,${.6+.4*Math.sin(T*6)})`:`hsl(${(T*80)%360},100%,65%)`;ctx.lineWidth=5;rr(ctx,cb.x+4,cb.y+4,cb.w-8,cb.h-8,10);ctx.stroke();ctx.restore();
+ for(const b of BUILDINGS){
+  const info=BINFO[b.id],cx=b.x+b.w/2,cy=b.y+b.h/2;
+  if(hover===b.id){ctx.strokeStyle='#facc15';ctx.lineWidth=5;rr(ctx,b.x-4,b.y-4,b.w+8,b.h+8,13);ctx.stroke()}
+  ctx.font='46px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(info.i,cx,cy-(b.id==='office'?10:16));
+  ctx.font='900 16px Nunito, sans-serif';const tw=ctx.measureText(info.t).width+22;ctx.fillStyle='rgba(255,255,255,.95)';rr(ctx,cx-tw/2,cy+18,tw,26,13);ctx.fill();ctx.fillStyle='#1f2a37';ctx.fillText(info.t,cx,cy+31.5);
+ }
+ if(S.bills.some(b=>!b.paid))bubble(ctx,BLD.bank.x+BLD.bank.w-10,BLD.bank.y+10,'!','#dc2626');
+ if(add)bubble(ctx,cb.x+cb.w-10,cb.y+10,'!','#7f1d1d');
+ if(clickMark){const k=clickMark.t;ctx.strokeStyle=`rgba(255,255,255,${1-k})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(clickMark.x,clickMark.y,8+k*14,0,7);ctx.stroke()}
+ drawPlayer(ctx);
+}
+function update(dt){
+ T+=dt;doorCool-=dt;
+ let dx=0,dy=0;
+ if(!modalOpen&&!forcedWalking){if(keys.has('l'))dx--;if(keys.has('r'))dx++;if(keys.has('u'))dy--;if(keys.has('dn'))dy++}
+ if(dx||dy){player.path=null;player.onArrive=null;const l=Math.hypot(dx,dy);move(dx/l*SPD*dt,dy/l*SPD*dt);player.dir=Math.atan2(dy,dx);player.moving=true}
+ else if(player.path&&player.path.length&&(!modalOpen||forcedWalking)){
+  const t=player.path[0],vx=t.x-player.x,vy=t.y-player.y,d=Math.hypot(vx,vy),st=SPD*(player.speedMul||1)*dt;
+  if(d<=st){player.x=t.x;player.y=t.y;player.path.shift();if(!player.path.length){const cb=player.onArrive;player.path=null;player.onArrive=null;player.speedMul=1;if(cb)cb()}}
+  else{const nx=vx/d*st,ny=vy/d*st;if(player.onArrive){player.x+=nx;player.y+=ny}else if(!move(nx,ny))player.path=null;player.dir=Math.atan2(vy,vx)}
+  player.moving=true;
+ }else player.moving=false;
+ if(player.moving)player.anim+=dt*12;
+ for(const c of cars){if(c.vert){c.y+=c.v*dt;if(c.y>H+40)c.y=-40;if(c.y<-40)c.y=H+40}else{c.x+=c.v*dt;if(c.x>W+40)c.x=-40;if(c.x<-40)c.x=W+40}}
+ if(clickMark){clickMark.t+=dt*2;if(clickMark.t>1)clickMark=null}
+}
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();requestAnimationFrame(loop)}
+
+// ====================== START ======================
+S=load();
+if(!S){S=newState();newBills()}
+buildStatic();resize();updateUI();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{buildStatic()});
+requestAnimationFrame(loop);
+if(!S.tutorialDone)showTutorial(0);
+</script>
+</body>
+</html>
